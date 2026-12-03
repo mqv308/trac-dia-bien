@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Thi Trắc Địa Biển — Trọng Tâm Ưu Tiên 1</title>
+<style>
+  :root {
+    --bg: #07111e;
+    --panel: #0e1c2f;
+    --panel-2: #13253e;
+    --border: #1f3b5c;
+    --text: #e6f0fa;
+    --muted: #8ea8c3;
+    --accent: #38bdf8;
+    --accent-2: #22d3ee;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --ok: #34d399;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(circle at top right, #0d223b 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  header {
+    background: rgba(7, 17, 30, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .head-inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 0;
+  }
+  .brand { font-size: 1.1rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .badge {
+    font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .badge.warn { background: rgba(251, 191, 36, 0.15); color: var(--warn); border-color: rgba(251, 191, 36, 0.35); }
+  .badge.danger { background: rgba(248, 113, 113, 0.16); color: var(--danger); border-color: rgba(248, 113, 113, 0.35); }
+  .badge.ok { background: rgba(52, 211, 153, 0.16); color: var(--ok); border-color: rgba(52, 211, 153, 0.35); }
+
+  nav.tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding: 0 0 10px 0; scrollbar-width: thin;
+  }
+  .tab-btn {
+    border: 1px solid var(--border); background: var(--panel); color: var(--muted);
+    padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
+    white-space: nowrap; transition: 0.15s;
+  }
+  .tab-btn:hover { color: #fff; border-color: var(--accent); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #0284c7, #0891b2); color: #fff; border-color: transparent;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+  }
+
+  main { padding-top: 20px; }
+  section.panel-tab { display: none; animation: fadeIn 0.2s ease; }
+  section.panel-tab.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; margin-bottom: 16px;
+  }
+  .card h2 { font-size: 1.08rem; margin-bottom: 8px; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card h3 { font-size: 0.96rem; margin: 12px 0 6px; color: var(--accent-2); }
+  .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 12px; }
+
+  .key-box {
+    background: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--accent);
+    padding: 10px 14px; border-radius: 8px; margin: 10px 0; font-size: 0.92rem;
+  }
+  .trap-box {
+    background: rgba(248, 113, 113, 0.1); border-left: 4px solid var(--danger);
+    padding: 10px 14px; border-radius: 8px; margin: 10px 0; font-size: 0.9rem;
+  }
+  .note-extra {
+    font-size: 0.8rem; color: var(--warn); font-style: italic;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--panel-2); color: var(--accent); font-weight: 700; }
+  tr.clickable { cursor: pointer; transition: 0.15s; }
+  tr.clickable:hover { background: rgba(56, 189, 248, 0.08); }
+  tr.clickable.selected { background: rgba(56, 189, 248, 0.18); }
+
+  .btn {
+    border: 1px solid var(--border); background: var(--panel-2); color: #fff;
+    padding: 7px 13px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    transition: 0.15s;
+  }
+  .btn:hover { border-color: var(--accent); background: #1a3354; }
+  .btn.primary { background: #0284c7; border-color: #0284c7; }
+  .btn.primary:hover { background: #0369a1; }
+  .btn.warn { background: rgba(251, 191, 36, 0.18); border-color: var(--warn); color: var(--warn); }
+  .btn.active-toggle { background: var(--accent); color: #051324; border-color: var(--accent); }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+
+  /* Bar visual */
+  .bar-bg { background: #091525; height: 10px; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+  .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #0284c7, #22d3ee); }
+  .bar-fill.land { background: linear-gradient(90deg, #d97706, #fbbf24); }
+
+  /* Depth SVG */
+  .depth-wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 780px) { .depth-wrap { grid-template-columns: 1fr; } }
+  .zone-svg { width: 100%; height: auto; background: #06101c; border-radius: 12px; border: 1px solid var(--border); }
+  .zone-hit { cursor: pointer; transition: opacity 0.15s; }
+  .zone-hit:hover { opacity: 0.85; stroke: #fff; stroke-width: 2; }
+  .zone-detail {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+  }
+
+  /* Flashcards */
+  .stat-card {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    cursor: pointer; transition: 0.15s; position: relative;
+  }
+  .stat-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--accent-2); }
+  .stat-label { font-size: 0.85rem; color: var(--text); margin-top: 2px; }
+  .stat-extra { font-size: 0.8rem; color: var(--muted); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); display: none; }
+  .stat-card.open .stat-extra { display: block; }
+
+  /* River mouths chips */
+  .mouth-chip {
+    display: inline-block; padding: 6px 11px; margin: 4px 4px 0 0; border-radius: 8px;
+    background: #0a1829; border: 1px solid var(--border); font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; user-select: none; transition: 0.15s;
+  }
+  .mouth-chip.hidden-name { color: transparent; text-shadow: 0 0 10px rgba(56,189,248,0.6); border-style: dashed; }
+  .mouth-chip.hidden-name:hover { border-color: var(--accent); }
+  .mouth-chip.revealed { color: var(--ok); border-color: var(--ok); }
+
+  /* Flood timeline */
+  .flood-grid { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.84rem; }
+  .flood-grid th, .flood-grid td { border: 1px solid var(--border); padding: 6px 4px; text-align: center; }
+  .flood-grid td.region { text-align: left; padding-left: 10px; font-weight: 700; min-width: 155px; }
+  .flood-cell.on { background: linear-gradient(135deg, #0284c7, #06b6d4); color: #fff; font-weight: 700; }
+  .flood-cell.alt { background: rgba(251, 191, 36, 0.25); color: var(--warn); font-weight: 700; }
+
+  /* Quiz */
+  .quiz-box { max-width: 780px; margin: 0 auto; }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 0.85rem; color: var(--muted); }
+  .q-text { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; color: #fff; }
+  .opt-btn {
+    width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 9px;
+    border-radius: 10px; border: 1px solid var(--border); background: var(--panel-2);
+    color: var(--text); font-size: 0.94rem; cursor: pointer; transition: 0.15s;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #193152; }
+  .opt-btn.correct { border-color: var(--ok); background: rgba(52, 211, 153, 0.16); color: #fff; }
+  .opt-btn.wrong { border-color: var(--danger); background: rgba(248, 113, 113, 0.16); color: #fff; }
+  .opt-letter {
+    font-weight: 800; color: var(--accent); min-width: 22px;
+  }
+  .feedback {
+    margin-top: 12px; padding: 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: #0a1626; font-size: 0.92rem; display: none;
+  }
+  .feedback.show { display: block; }
+  .mini-pill {
+    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+    background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
+  }
+
+  /* Comfort reading mode (Warm Sepia) & Font scale */
+  body.sepia {
+    --bg: #f6efe2;
+    --panel: #fdf9f1;
+    --panel-2: #f1e6d2;
+    --border: #d9c8aa;
+    --text: #2c2318;
+    --muted: #6b5b47;
+    --accent: #0369a1;
+    --accent-2: #0f766e;
+    --warn: #b45309;
+    --danger: #b91c1c;
+    --ok: #047857;
+    background: var(--bg);
+  }
+  body.sepia header { background: rgba(246, 239, 226, 0.94); }
+  body.sepia .brand, body.sepia .card h2, body.sepia .q-text { color: #1c150c; }
+  body.sepia .btn { color: #2c2318; }
+  body.sepia .btn.primary { color: #fff; }
+  body.sepia .btn.active-toggle { color: #fff; background: #0369a1; }
+  body.sepia .feedback { background: #f3ead9; }
+  body.sepia .mouth-chip { background: #fdf9f1; color: #2c2318; }
+  body.sepia .opt-btn.correct, body.sepia .opt-btn.wrong { color: #1c150c; }
+
+  .comfort-bar { display: flex; gap: 6px; align-items: center; }
+  .comfort-btn {
+    border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+    padding: 4px 9px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 700;
+  }
+  .comfort-btn:hover { border-color: var(--accent); }
+
+  /* Visual Story Tab 0 */
+  .scene-card {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; margin-top: 10px;
+  }
+  .scene-step {
+    display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px;
+    border-radius: 10px; background: rgba(56, 189, 248, 0.06); border: 1px solid var(--border);
+    margin-bottom: 9px; font-size: 0.96rem;
+  }
+  .scene-icon {
+    min-width: 34px; height: 34px; border-radius: 9px; background: rgba(56, 189, 248, 0.16);
+    color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800;
+  }
+  .sea-mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+  .sea-mini { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+  .sea-mini svg { width: 100%; max-width: 170px; height: 92px; margin-bottom: 6px; }
+
+  /* Quiz progress & streak */
+  .prog-track { width: 100%; height: 8px; background: var(--panel-2); border-radius: 99px; overflow: hidden; margin: 6px 0 14px; border: 1px solid var(--border); }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #34d399); transition: width 0.25s ease; }
+  .streak-pill {
+    padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 0.82rem;
+    background: rgba(251, 191, 36, 0.16); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.4);
+  }
+  .hint-box {
+    margin: 10px 0; padding: 10px 12px; border-radius: 8px;
+    background: rgba(167, 139, 250, 0.12); border-left: 3px solid var(--purple);
+    font-size: 0.9rem; display: none;
+  }
+  .hint-box.show { display: block; }
+  .slider-region {
+    padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--panel); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+    transition: 0.2s; opacity: 0.45;
+  }
+  .slider-region.flooding {
+    opacity: 1; border-color: var(--accent); background: rgba(56, 189, 248, 0.16);
+    transform: translateX(4px); font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="head-inner">
+      <div class="brand">
+        <span>Trắc Địa Biển — Ôn Thi Trọng Tâm</span>
+        <span class="badge">Offline 100%</span>
+      </div>
+      <div class="comfort-bar">
+        <button class="comfort-btn" onclick="changeFont(-1)" title="Giảm cỡ chữ">A-</button>
+        <button class="comfort-btn" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+        <button class="comfort-btn" id="themeBtn" onclick="toggleTheme()">Giấy dịu mắt</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabNav">
+      <button class="tab-btn active" data-tab="t0">0. Hình dung nhanh (đỡ căng đầu)</button>
+      <button class="tab-btn" data-tab="t1">1. Đại dương & Bảng 2.1–2.2</button>
+      <button class="tab-btn" data-tab="t2">2. Độ sâu đáy & 4 loại biển</button>
+      <button class="tab-btn" data-tab="t3">3. Sông ngòi, Cửa sông & Lũ</button>
+      <button class="tab-btn" data-tab="t4">4. Ưu tiên 2 & 8 Lỗi sách</button>
+      <button class="tab-btn" data-tab="t5">5. Trắc nghiệm (<span id="wrongBadge">0</span> sai)</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- TAB 0: HỌC BẰNG HÌNH DUNG (KÍCH THÍCH TƯ DUY, KHÔNG NHỒI CHỮ) -->
+  <section id="t0" class="panel-tab active">
+    <div class="card">
+      <h2>Học bằng Cảnh Phim Hình Dung (60 giây / cảnh) <span class="badge ok">Chống mệt não</span></h2>
+      <p class="sub">Đừng cố học thuộc bảng số khi đang căng đầu. Bấm qua <b>5 cảnh hình dung</b> dưới đây, xong nhảy thẳng sang <b>Sprint 10 câu</b> ở Tab 5. <span class="note-extra">(Hình ảnh ví von là diễn giải thêm, số liệu giữ đúng 100% theo giáo trình.)</span></p>
+      <div class="toolbar" id="sceneBtns">
+        <button class="btn active-toggle" onclick="showScene(0)">Cảnh 1: Thang máy đáy biển</button>
+        <button class="btn" onclick="showScene(1)">Cảnh 2: 4 hồ bơi đại dương</button>
+        <button class="btn" onclick="showScene(2)">Cảnh 3: 4 kiểu nhốt biển</button>
+        <button class="btn" onclick="showScene(3)">Cảnh 4: Kéo tháng xem lũ chạy</button>
+        <button class="btn" onclick="showScene(4)">Cảnh 5: Cửa sông 4–4–9</button>
+      </div>
+
+      <!-- Scene 0 -->
+      <div class="scene-card" id="scene0">
+        <h3 style="margin-top:0;">Cảnh 1: Đi thang máy xuống tầng hầm đáy biển (tr.7–13)</h3>
+        <div class="scene-step"><div class="scene-icon">1</div><div><b>Vùng bờ:</b> Bậc thềm trước cửa ướt dép vì <b>thủy triều</b> lên xuống.</div></div>
+        <div class="scene-step"><div class="scene-icon">2</div><div><b>Thềm lục địa (≤ 200 m):</b> Hành lang phẳng ngang dài 200 m, lác đác trũng, đồi, thung lũng ngầm.</div></div>
+        <div class="scene-step"><div class="scene-icon">3</div><div><b>Sườn lục địa (200 – 2500 m):</b> Cầu thang dốc tụt thẳng xuống 2500 m, bị thung lũng ngầm xẻ rãnh.</div></div>
+        <div class="scene-step"><div class="scene-icon">4</div><div><b>Đáy đại dương (2500 – 6000 m):</b> Sàn tầng hầm rộng (bình nguyên, sơn nguyên, núi, bồn địa) — <b>ngay chính giữa lại mọc lên núi ngầm</b> (không phải sâu nhất!).</div></div>
+        <div class="scene-step"><div class="scene-icon">5</div><div><b>Vực thẳm (&gt; 6000 m):</b> Đi sát mép tường / gần dãy đảo mới gặp cái hố sâu hoắm — <b>Marian 10.863 m</b>.</div></div>
+      </div>
+
+      <!-- Scene 1 -->
+      <div class="scene-card" id="scene1" style="display:none;">
+        <h3 style="margin-top:0;">Cảnh 2: 4 cái hồ bơi đại dương — nhớ 1 pha lật kèo (tr.5–7)</h3>
+        <div class="scene-step"><div class="scene-icon">#1</div><div><b>Thái Bình Dương:</b> Ông trùm to gần bằng nửa cái sân (<b>178,7</b> triệu km² = <b>49,5%</b>), chứa <b>707,1</b> triệu km³ và sâu nhất (<b>3957 m</b>).</div></div>
+        <div class="scene-step"><div class="scene-icon">#2</div><div><b>Đại Tây Dương (91 | 3602 m)</b> vs <b>Ấn Độ Dương (76,2 | 3736 m):</b> Hình dung 2 anh em — <i>ông Đại to bề ngang hơn, nhưng ông Ấn đào hố sâu hơn 134 m</i> (và sâu hơn cả TB thế giới <b>3704 m</b>).</div></div>
+        <div class="scene-step"><div class="scene-icon">#4</div><div><b>Bắc Băng Dương:</b> Cái vũng nước đá đóng băng, vừa bé nhất (<b>14,8</b> = <b>4,1%</b>) vừa nông nhất (<b>1131 m</b>).</div></div>
+        <div class="scene-step"><div class="scene-icon">!</div><div><b>Bắc vs Nam bán cầu (Bảng 2.1):</b> Nam bán cầu là "bán cầu nước" (<b>81%</b> nước), Bắc bán cầu ít nước hơn (<b>60,6%</b> nước, <b>39,4%</b> đất).</div></div>
+      </div>
+
+      <!-- Scene 2 -->
+      <div class="scene-card" id="scene2" style="display:none;">
+        <h3 style="margin-top:0;">Cảnh 3: 4 kiểu "nhốt biển" — nhìn 1 giây phân biệt ngay (tr.7–13)</h3>
+        <div class="sea-mini-grid">
+          <div class="sea-mini">
+            <svg viewBox="0 0 160 90">
+              <rect x="10" y="10" width="140" height="70" rx="10" fill="#0284c7" opacity="0.35" stroke="#ca8a04" stroke-width="10"/>
+              <rect x="142" y="38" width="16" height="14" fill="#0284c7"/>
+              <text x="80" y="50" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">Biển kín</text>
+            </svg>
+            <div><b>4 bức tường + 1 cửa eo</b></div>
+            <div class="sub" style="margin:4px 0 0;">Địa Trung Hải, Hồng Hải, Hắc Hải, Ban Tích</div>
+          </div>
+          <div class="sea-mini">
+            <svg viewBox="0 0 160 90">
+              <rect x="15" y="15" width="130" height="60" rx="8" fill="#0284c7" opacity="0.35"/>
+              <path d="M15,75 L15,15 L120,15" fill="none" stroke="#ca8a04" stroke-width="10"/>
+              <circle cx="140" cy="30" r="6" fill="#ca8a04"/><circle cx="140" cy="52" r="6" fill="#ca8a04"/><circle cx="122" cy="72" r="6" fill="#ca8a04"/>
+              <text x="78" y="52" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">Nửa kín</text>
+            </svg>
+            <div><b>Lục địa + hàng rào đảo</b></div>
+            <div class="sub" style="margin:4px 0 0;">Nhật Bản, Bắc Hải, Caribbean (H.2.5)</div>
+          </div>
+          <div class="sea-mini">
+            <svg viewBox="0 0 160 90">
+              <circle cx="80" cy="45" r="32" fill="#0284c7" opacity="0.35" stroke="#ca8a04" stroke-width="7" stroke-dasharray="12 8"/>
+              <text x="80" y="49" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">Giữa đảo</text>
+            </svg>
+            <div><b>Vòng cung đảo vây quanh</b></div>
+            <div class="sub" style="margin:4px 0 0;">Java (H.2.6)</div>
+          </div>
+          <div class="sea-mini">
+            <svg viewBox="0 0 160 90">
+              <rect x="20" y="12" width="130" height="66" rx="8" fill="#0284c7" opacity="0.35"/>
+              <line x1="20" y1="12" x2="20" y2="78" stroke="#ca8a04" stroke-width="12"/>
+              <text x="88" y="50" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold">Biển mở</text>
+            </svg>
+            <div><b>Sân trước không rào</b></div>
+            <div class="sub" style="margin:4px 0 0;">Arabi, Baren, Biển Đông (H.2.7*)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scene 3: Interactive Flood Slider -->
+      <div class="scene-card" id="scene3" style="display:none;">
+        <h3 style="margin-top:0;">Cảnh 4: Kéo thanh tháng xem "đám mây lũ" chạy Bắc → Nam (tr.16)</h3>
+        <p class="sub">Kéo thanh trượt từ tháng <b>VII → XII</b> để thấy dải hội tụ nhiệt đới lùi dần làm lũ dịch về Nam Trung Bộ:</p>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+          <span class="badge">Tháng: <b id="monthLabel" style="font-size:1rem;">VIII</b></span>
+          <input type="range" id="floodSlider" min="6" max="12" value="8" style="flex:1;cursor:pointer;" oninput="updateFloodSlider(this.value)">
+        </div>
+        <div id="floodSliderList"></div>
+      </div>
+
+      <!-- Scene 4: River mouths story -->
+      <div class="scene-card" id="scene4" style="display:none;">
+        <h3 style="margin-top:0;">Cảnh 5: Mẹo nhớ cửa sông 4–4–9 &amp; bộ số sông ngòi VN (tr.14–17)</h3>
+        <div class="scene-step"><div class="scene-icon">4</div><div><b>Thái Bình (4 cửa):</b> Nhớ câu <i>"<b>Nam Triệu</b> bị <b>Cấm</b> sang <b>Văn Úc</b> về <b>Thái Bình</b>"</i>.</div></div>
+        <div class="scene-step"><div class="scene-icon">4</div><div><b>Sông Hồng (4 cửa):</b> Nhớ câu <i>"Uống <b>Trà Lý</b> ở <b>Ba Lạt</b>, qua <b>Lạch Giang</b> xuống <b>Đáy</b>"</i>.</div></div>
+        <div class="scene-step"><div class="scene-icon">9</div><div><b>Cửu Long (9 cửa):</b> Tách 3 cụm: <b>Tiểu – Đại</b> | <b>Ba Lai – Hàm Luông – Cổ Chiên</b> | <b>Cung Hầu – Định An – Bát Xắc – Trạnh Đề</b>.</div></div>
+        <div class="scene-step"><div class="scene-icon">VN</div><div><b>Bộ số chốt:</b> <b>2.360</b> sông (&gt;10km) = <b>106</b> chính + <b>2.254</b> phụ • <b>91%</b> ngắn 10–50km • <b>1</b> km/km² • <b>20 km</b> bờ biển có 1 cửa • Tổng nước <b>26.000 m³/s</b> (sinh trong nước <b>40,3%</b>, dòng mặt <b>76%</b>).</div></div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span class="sub" style="margin:0;">Xem xong 1–2 cảnh là nhảy sang chơi thử 10 câu ngay!</span>
+        <button class="btn primary" onclick="jumpToSprint10()">Chơi thử Sprint 10 câu (Ưu tiên 1) →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: ĐẠI DƯƠNG & BẢNG 2.1, 2.2 -->
+  <section id="t1" class="panel-tab">
+    <div class="card">
+      <h2>2.1.1 Đại dương thế giới & Bảng 2.1 <span class="badge">tr.5–7</span> <span class="badge warn">Ưu tiên 1</span></h2>
+      <p class="sub"><b>Bức tranh lớn:</b> Nước chiếm hơn 70% diện tích Trái Đất và tập trung lệch mạnh về Nam bán cầu.</p>
+      <div class="grid-3">
+        <div class="stat-card open">
+          <div class="stat-num">510,2 triệu km²</div>
+          <div class="stat-label">Tổng diện tích Trái Đất (tr.5)</div>
+          <div class="stat-extra">Biển & đại dương: <b>361,1</b> (70,8%) • Đất: <b>149,1</b> (29,2%). Bắc bán cầu đất 39%, Nam 19%.</div>
+        </div>
+        <div class="stat-card open">
+          <div class="stat-num">60,6% nước</div>
+          <div class="stat-label">Bắc bán cầu — Bảng 2.1</div>
+          <div class="stat-extra">Nước: <b>154,6</b> triệu km² (60,6%)<br>Đất: <b>100,5</b> triệu km² (39,4%)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:60.6%"></div></div>
+        </div>
+        <div class="stat-card open">
+          <div class="stat-num">81,0% nước</div>
+          <div class="stat-label">Nam bán cầu — Bảng 2.1</div>
+          <div class="stat-extra">Nước: <b>206,6</b> triệu km² (81%)<br>Đất: <b>48,5</b> triệu km² (19%)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:81%"></div></div>
+        </div>
+      </div>
+
+      <h3>Ranh giới đại dương (tr.5–7)</h3>
+      <div class="grid-2" style="margin-top:6px;">
+        <div class="key-box" style="margin:0;">
+          <b>Tự nhiên:</b> bờ lục địa, đảo.
+        </div>
+        <div class="key-box" style="margin:0; border-left-color:var(--purple);">
+          <b>Quy ước:</b> vòng Bắc cực; kinh tuyến qua mũi nam đảo <b>Tasmania</b>, mũi <b>Kim</b> (cực nam châu Phi), mũi <b>Horn</b> (cực nam Nam Mỹ).
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Bảng 2.2 — Đối chiếu Diện tích vs Độ sâu TB <span class="badge">tr.5–7</span></h2>
+      <p class="sub">Bấm nút sắp xếp hoặc bấm vào từng đại dương để thấy <b>bẫy đảo thứ tự</b> giữa Đại Tây Dương và Ấn Độ Dương.</p>
+      <div class="toolbar">
+        <button class="btn active-toggle" id="sortAreaBtn" onclick="renderOceanTable('area')">Xếp theo Diện tích (Thái–Đại–Ấn–Băng)</button>
+        <button class="btn" id="sortDepthBtn" onclick="renderOceanTable('depth')">Xếp theo Độ sâu TB (Thái–Ấn–Đại–Băng)</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Đại dương</th>
+              <th>Diện tích (triệu km²)</th>
+              <th>Thể tích (triệu km³)</th>
+              <th>Sâu TB (m)</th>
+            </tr>
+          </thead>
+          <tbody id="oceanTbody"></tbody>
+        </table>
+      </div>
+      <div id="oceanInspect" class="key-box" style="margin-top:12px;">
+        Bấm vào 1 dòng đại dương ở bảng trên để xem điểm hay ra bẫy trắc nghiệm.
+      </div>
+      <div class="key-box">
+        <b>Key nhớ</b> <span class="note-extra">(diễn giải thêm, không phải chữ trong sách)</span>: Diện tích <b>Thái – Đại – Ấn – Băng</b>; Độ sâu <b>Thái – Ấn – Đại – Băng</b> (Ấn sâu hơn Đại <b>134 m</b>).
+      </div>
+      <div class="trap-box">
+        <b>Cảnh báo sách tự mâu thuẫn (mục 5):</b><br>
+        • Tổng diện tích đại dương ghi 3 số: <b>361,1</b> (đoạn văn) / <b>361,2</b> (Bảng 2.1) / <b>361,3</b> (Bảng 2.2).<br>
+        • Bảng 2.2: 4 đại dương cộng lại chỉ ra <b>360,7</b> (sách ghi Thế giới 361,3); tỷ lệ % cộng ra <b>99%</b>; Đại Tây Dương tính 91/361,3 ≈ <b>25,2%</b> nhưng sách ghi <b>24,4%</b>.
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: ĐỘ SÂU ĐÁY & 4 LOẠI BIỂN -->
+  <section id="t2" class="panel-tab">
+    <div class="card">
+      <h2>Mặt cắt 5 tầng độ sâu đáy biển <span class="badge">tr.7–13</span> <span class="badge warn">Ưu tiên 1</span></h2>
+      <p class="sub">Bấm trực tiếp vào từng tầng trên hình mặt cắt hoặc bấm nút bên dưới để xem độ sâu & địa hình đặc trưng.</p>
+      <div class="toolbar" id="depthBtns">
+        <button class="btn active-toggle" onclick="selectZone(0)">1. Vùng bờ</button>
+        <button class="btn" onclick="selectZone(1)">2. Thềm (≤200m)</button>
+        <button class="btn" onclick="selectZone(2)">3. Sườn (200–2500m)</button>
+        <button class="btn" onclick="selectZone(3)">4. Đáy (2500–6000m)</button>
+        <button class="btn" onclick="selectZone(4)">5. Vực thẳm (&gt;6000m)</button>
+      </div>
+      <div class="depth-wrap">
+        <svg class="zone-svg" viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg">
+          <!-- Water background -->
+          <rect x="0" y="35" width="640" height="275" fill="#07223d"/>
+          <!-- Depth horizontal guide lines -->
+          <line x1="0" y1="35" x2="640" y2="35" stroke="#38bdf8" stroke-width="2"/>
+          <text x="580" y="28" fill="#38bdf8" font-size="11" font-weight="bold">0 m</text>
+          <line x1="0" y1="80" x2="640" y2="80" stroke="#1e4976" stroke-dasharray="4 4"/>
+          <text x="572" y="75" fill="#8ea8c3" font-size="11">200 m</text>
+          <line x1="0" y1="150" x2="640" y2="150" stroke="#1e4976" stroke-dasharray="4 4"/>
+          <text x="565" y="145" fill="#8ea8c3" font-size="11">2500 m</text>
+          <line x1="0" y1="225" x2="640" y2="225" stroke="#1e4976" stroke-dasharray="4 4"/>
+          <text x="565" y="220" fill="#8ea8c3" font-size="11">6000 m</text>
+
+          <!-- Land -->
+          <polygon points="0,12 58,12 72,35 0,35" fill="#854d0e"/>
+          <text x="8" y="28" fill="#fde68a" font-size="11" font-weight="bold">Lục địa</text>
+
+          <!-- Zone 0: Vùng bờ -->
+          <polygon id="z0" class="zone-hit" onclick="selectZone(0)" points="58,12 95,46 95,310 58,310" fill="#ca8a04" opacity="0.85"/>
+          <text x="64" y="65" fill="#fff" font-size="10" font-weight="bold">Bờ</text>
+
+          <!-- Zone 1: Thềm (<=200m) -->
+          <polygon id="z1" class="zone-hit" onclick="selectZone(1)" points="95,46 185,80 185,310 95,310" fill="#0284c7" opacity="0.75"/>
+          <text x="115" y="96" fill="#fff" font-size="11" font-weight="bold">Thềm</text>
+
+          <!-- Zone 2: Sườn (200-2500m) -->
+          <polygon id="z2" class="zone-hit" onclick="selectZone(2)" points="185,80 275,155 275,310 185,310" fill="#0369a1" opacity="0.8"/>
+          <text x="206" y="145" fill="#fff" font-size="11" font-weight="bold">Sườn</text>
+
+          <!-- Zone 3: Đáy (2500-6000m) + núi ngầm giữa đại dương -->
+          <polygon id="z3" class="zone-hit" onclick="selectZone(3)" points="275,155 340,210 385,175 430,215 470,225 470,310 275,310" fill="#1d4ed8" opacity="0.78"/>
+          <text x="330" y="168" fill="#fde047" font-size="10" font-weight="bold">Núi ngầm (giữa ĐD)</text>
+          <text x="325" y="245" fill="#fff" font-size="11" font-weight="bold">Đáy đại dương</text>
+
+          <!-- Zone 4: Vực thẳm (>6000m) ở rìa / gần dãy đảo -->
+          <polygon id="z4" class="zone-hit" onclick="selectZone(4)" points="470,225 515,295 555,220 570,190 570,310 470,310" fill="#4c1d95" opacity="0.9"/>
+          <text x="480" y="280" fill="#f87171" font-size="10" font-weight="bold">Vực thẳm</text>
+          <text x="474" y="294" fill="#fca5a5" font-size="10">Marian 10.863m</text>
+
+          <!-- Dãy đảo rìa -->
+          <polygon points="555,220 580,28 605,28 640,210 640,310 555,310" fill="#475569"/>
+          <text x="564" y="52" fill="#e2e8f0" font-size="10" font-weight="bold">Dãy đảo</text>
+        </svg>
+
+        <div class="zone-detail" id="zoneDetail"></div>
+      </div>
+
+      <div class="trap-box" style="margin-top:12px;">
+        <b>Bẫy hay nhầm (tr.7–13):</b> Nhiều người tưởng <i>giữa đại dương</i> là sâu nhất → <b>SAI!</b> Giữa đại dương nhô lên thành <b>núi ngầm</b>; nơi sâu nhất (vực thẳm) nằm ở <b>rìa hoặc gần dãy đảo</b>.
+      </div>
+      <div class="key-box">
+        <b>Key nhớ trục độ sâu</b> <span class="note-extra">(diễn giải thêm)</span>: <b>Bờ → Thềm 200 → Sườn 2500 → Đáy 6000 → Vực &gt;6000 (Marian 10.863 m)</b>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Phân loại 4 loại biển (theo mức độ tách biệt) <span class="badge">tr.7–13</span> <span class="badge warn">Ưu tiên 1</span></h2>
+      <div class="grid-4">
+        <div class="stat-card open">
+          <div class="stat-num" style="font-size:1.05rem;">1. Biển kín</div>
+          <div class="stat-label">Gần như bao 4 phía, thông qua <b>eo</b>.</div>
+          <div class="stat-extra">VD sách: <b>Địa Trung Hải</b> (H.2.4), <b>Hồng Hải</b>, <b>Hắc Hải</b>, <b>Ban Tích</b>.</div>
+        </div>
+        <div class="stat-card open">
+          <div class="stat-num" style="font-size:1.05rem;">2. Biển nửa kín</div>
+          <div class="stat-label">Lục địa bao 1 phần, còn lại <b>bán đảo, dãy đảo</b>.</div>
+          <div class="stat-extra">VD sách: <b>Nhật Bản</b>, <b>Bắc Hải</b>, <b>Caribbean</b> (H.2.5).</div>
+        </div>
+        <div class="stat-card open">
+          <div class="stat-num" style="font-size:1.05rem;">3. Giữa các đảo</div>
+          <div class="stat-label"><b>Vòng cung đảo</b> bao quanh.</div>
+          <div class="stat-extra">VD sách: <b>Java</b> (H.2.6).</div>
+        </div>
+        <div class="stat-card open">
+          <div class="stat-num" style="font-size:1.05rem;">4. Biển mở</div>
+          <div class="stat-label">Rìa lục địa, mở rộng ra đại dương.</div>
+          <div class="stat-extra">VD sách: <b>Arabi</b>, <b>Baren</b>, <b>Biển Đông</b> (H.2.7 — mục 5 lưu ý tài liệu ngoài hay xếp nửa kín).</div>
+        </div>
+      </div>
+
+      <h3>Phân biệt 4 hợp phần dễ lẫn (tr.7–13 — Ưu tiên 2)</h3>
+      <table>
+        <thead>
+          <tr><th>Khái niệm</th><th>Đặc điểm nhận diện theo sách</th><th>Từ khóa chốt</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Vịnh</b></td><td>Ăn sâu vào lục địa, ranh giới là đường thẳng, thông khá rộng.</td><td>Rộng, ăn sâu, ranh giới thẳng</td></tr>
+          <tr><td><b>Vũng</b></td><td>Vịnh nhỏ, được mũi đất hoặc bán đảo che chắn.</td><td>Vịnh nhỏ + có mũi/bán đảo che</td></tr>
+          <tr><td><b>Đầm phá</b></td><td>Nông, dọc bờ, doi cát ngăn, cửa hẹp; hoặc vùng nước trong rạn san hô vòng.</td><td>Nông + doi cát + cửa hẹp / san hô vòng</td></tr>
+          <tr><td><b>Eo</b></td><td>Hẹp, chia cắt lục địa, thông các vùng nước bên cạnh.</td><td>Hẹp + chia lục địa + nối 2 vùng nước</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: SÔNG NGÒI, CỬA SÔNG & MÙA LŨ -->
+  <section id="t3" class="panel-tab">
+    <div class="card">
+      <h2>2.2.1 Số liệu vàng Sông ngòi Việt Nam <span class="badge">tr.14–17</span> <span class="badge warn">Ưu tiên 1</span></h2>
+      <p class="sub">Bấm vào từng thẻ số để đóng/mở chi tiết (mặc định mở — bấm nút "Ẩn giải thích" để tự kiểm tra trí nhớ).</p>
+      <div class="toolbar">
+        <button class="btn" onclick="toggleAllStatCards(false)">Ẩn hết giải thích (tự dò)</button>
+        <button class="btn primary" onclick="toggleAllStatCards(true)">Hiện hết giải thích</button>
+      </div>
+      <div class="grid-4" id="riverStats">
+        <div class="stat-card open" onclick="this.classList.toggle('open')">
+          <div class="stat-num">2.360 sông</div>
+          <div class="stat-label">Dài &gt; 10 km</div>
+          <div class="stat-extra"><b>106</b> sông chính + <b>2.254</b> phụ lưu.</div>
+        </div>
+        <div class="stat-card open" onclick="this.classList.toggle('open')">
+          <div class="stat-num">91% / 6% / 2%</div>
+          <div class="stat-label">Cơ cấu chiều dài sông</div>
+          <div class="stat-extra"><b>91%</b> dài 10–50 km • <b>6%</b> dài 50–100 km • <b>2%</b> trên 100 km.</div>
+        </div>
+        <div class="stat-card open" onclick="this.classList.toggle('open')">
+          <div class="stat-num">1 • 600–1000 • 20</div>
+          <div class="stat-label">Mật độ & Cửa sông TB</div>
+          <div class="stat-extra"><b>1 km/km²</b> • <b>600–1000 m</b> có 1 dòng chảy • <b>20 km</b> bờ biển có 1 cửa sông.</div>
+        </div>
+        <div class="stat-card open" onclick="this.classList.toggle('open')">
+          <div class="stat-num">57 / 38 / 34,8 / 91%</div>
+          <div class="stat-label">Lưu vực ngoài lãnh thổ</div>
+          <div class="stat-extra">Hồng <b>57%</b> (mục 5: tính B2.3 ≈51,5%), Mã <b>38%</b>, Cả <b>34,8%</b>, Cửu Long <b>91%</b>.</div>
+        </div>
+        <div class="stat-card open" onclick="this.classList.toggle('open')">
+          <div class="stat-num">26.000 m³/s</div>
+          <div class="stat-label">Tổng lưu lượng nước</div>
+          <div class="stat-extra">= <b>839 tỷ m³/năm</b> = <b>2,5 triệu m³/km²</b>. Sinh trong nước <b>40,3%</b>; chảy ra ngoài <b>1%</b>; dòng mặt <b>76%</b>.</div>
+        </div>
+        <div class="stat-card open" onclick="this.classList.toggle('open')">
+          <div class="stat-num">30 l/s/km²</div>
+          <div class="stat-label">Môđun dòng chảy TB</div>
+          <div class="stat-extra">Cao: <b>Thu Bồn 75</b> • Thấp: <b>Cái Phan Thiết 10</b>.</div>
+        </div>
+        <div class="stat-card open" onclick="this.classList.toggle('open')">
+          <div class="stat-num">225 / 200 tr</div>
+          <div class="stat-label">Xâm thực & Phù sa</div>
+          <div class="stat-extra">Xâm thực <b>225 tấn/km²/năm</b> (max <b>1168</b> sông Đà tại Hòa Bình); phù sa <b>200 triệu tấn/năm</b>.</div>
+        </div>
+        <div class="stat-card open" onclick="this.classList.toggle('open')">
+          <div class="stat-num">1080 / 1530 / 1860</div>
+          <div class="stat-label">Độ đục mùa lũ (g/m³)</div>
+          <div class="stat-extra">Kỳ Cùng <b>1080</b> • Hồng <b>1530</b> • Đà ở Hòa Bình <b>1860</b>.</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="key-box" style="margin:0;">
+          <b>5 sông chảy ra ngoài lãnh thổ (tr.16):</b> Kỳ Cùng – Bằng Giang, Nậm Rốm, Xê Bang Hiên, Xê San, Xrê Pốc.
+        </div>
+        <div class="key-box" style="margin:0; border-left-color:var(--ok);">
+          <b>Mật độ sông theo vùng (km/km²):</b> Cửa Hồng &amp; Cửu Long <b>&gt;4</b> • Mưa rất lớn (Phan Xi Păng, Bắc Quang, Móng Cái, Bạch Mã) <b>1,5–2</b> • Đa số <b>0,5–1</b> • Ít mưa <b>&lt;0,5</b> • Đá vôi <b>0,3</b>.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Flashcard Cửa sông: Bộ số 4 – 4 – 9 <span class="badge">tr.14–15</span> <span class="badge warn">Ưu tiên 1</span></h2>
+      <p class="sub">Bấm <b>Ẩn tên cửa</b> để tự nhẩm, sau đó bấm từng ô để lật kiểm tra.</p>
+      <div class="toolbar">
+        <button class="btn warn" onclick="hideAllMouths(true)">Ẩn hết tên cửa (tự đọc)</button>
+        <button class="btn primary" onclick="hideAllMouths(false)">Hiện hết tên cửa</button>
+      </div>
+      <div class="grid-3">
+        <div class="zone-detail">
+          <h3 style="margin-top:0;">Sông Thái Bình — 4 cửa</h3>
+          <div class="mouth-list">
+            <span class="mouth-chip" onclick="toggleMouth(this)">Nam Triệu</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Cấm</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Văn Úc</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Thái Bình</span>
+          </div>
+        </div>
+        <div class="zone-detail">
+          <h3 style="margin-top:0;">Sông Hồng — 4 cửa</h3>
+          <div class="mouth-list">
+            <span class="mouth-chip" onclick="toggleMouth(this)">Trà Lý</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Ba Lạt</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Lạch Giang</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Đáy</span>
+          </div>
+        </div>
+        <div class="zone-detail">
+          <h3 style="margin-top:0;">Sông Cửu Long — 9 cửa</h3>
+          <div class="mouth-list">
+            <span class="mouth-chip" onclick="toggleMouth(this)">Tiểu</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Đại</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Ba Lai</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Hàm Luông</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Cổ Chiên</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Cung Hầu</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Định An</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Bát Xắc</span>
+            <span class="mouth-chip" onclick="toggleMouth(this)">Trạnh Đề</span>
+          </div>
+        </div>
+      </div>
+      <div class="trap-box">
+        <b>Bẫy hay nhầm:</b> Đừng lẫn <b>Văn Úc / Nam Triệu / Cấm</b> (Thái Bình) với <b>Ba Lạt / Trà Lý / Lạch Giang / Đáy</b> (sông Hồng). Nhớ thêm cấu tạo: Hệ thống sông = <b>sông chính + phụ lưu (đổ vào) + chi lưu (chia ra)</b>.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Trục lùi Mùa lũ Bắc → Nam <span class="badge">tr.16</span> <span class="badge warn">Ưu tiên 1</span></h2>
+      <p class="sub"><b>Vì sao (theo sách):</b> Lũ chậm dần từ Bắc vào Nam do <b>dải hội tụ nhiệt đới lùi dần</b>. Lũ trùng mùa mưa: <b>4–5 tháng</b>, chiếm <b>60–90%</b> (TB 70–80%) lượng nước; Cạn: <b>6–9 tháng</b>, <b>20–30%</b>.</p>
+      <div style="overflow-x:auto;">
+        <table class="flood-grid">
+          <thead>
+            <tr>
+              <th>Khu vực (tr.16)</th>
+              <th>V</th><th>VI</th><th>VII</th><th>VIII</th><th>IX</th><th>X</th><th>XI</th><th>XII</th>
+              <th>Khoảng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="region">ĐB Bắc Bộ *</td>
+              <td></td><td class="flood-cell alt" title="Bảng 2.3 ghi sông Hồng VI–X">VI*</td><td class="flood-cell alt" title="Bảng 2.3 ghi sông Hồng VI–X">VII*</td>
+              <td class="flood-cell on">VIII</td><td class="flood-cell on">IX</td><td class="flood-cell on">X</td><td></td><td></td>
+              <td><b>VIII–X</b></td>
+            </tr>
+            <tr>
+              <td class="region">Nghệ Tĩnh</td>
+              <td></td><td></td><td class="flood-cell on">VII</td><td class="flood-cell on">VIII</td><td class="flood-cell on">IX</td><td class="flood-cell on">X</td><td class="flood-cell on">XI</td><td></td>
+              <td><b>VII–XI</b></td>
+            </tr>
+            <tr>
+              <td class="region">Bình Trị Thiên</td>
+              <td></td><td></td><td></td><td class="flood-cell on">VIII</td><td class="flood-cell on">IX</td><td class="flood-cell on">X</td><td class="flood-cell on">XI</td><td class="flood-cell on">XII</td>
+              <td><b>VIII–XII</b></td>
+            </tr>
+            <tr>
+              <td class="region">Nam Trung Bộ</td>
+              <td></td><td></td><td></td><td></td><td class="flood-cell on">IX</td><td class="flood-cell on">X</td><td class="flood-cell on">XI</td><td class="flood-cell on">XII</td>
+              <td><b>IX–XII</b></td>
+            </tr>
+            <tr>
+              <td class="region">Bình Thuận → Nam Bộ</td>
+              <td></td><td></td><td class="flood-cell on">VII</td><td class="flood-cell on">VIII</td><td class="flood-cell on">IX</td><td class="flood-cell on">X</td><td class="flood-cell on">XI</td><td></td>
+              <td><b>VII–XI</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="trap-box">
+        <b>*Chỗ sách không khớp (mục 5):</b> Tr.16 ghi lũ ĐB Bắc Bộ là <b>VIII–X</b>, nhưng Bảng 2.3 (tr.17–19) ghi sông Hồng là <b>VI–X</b> (ô màu vàng ở trên).
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: ƯU TIÊN 2 & 8 CHỖ SÁCH KHÔNG KHỚP -->
+  <section id="t4" class="panel-tab">
+    <div class="card">
+      <h2>8 Chỗ sách tự mâu thuẫn (Mục 5 — phải nhớ để không bị lừa) <span class="badge danger">Bắt buộc biết</span></h2>
+      <table>
+        <thead><tr><th>#</th><th>Vị trí</th><th>Nội dung mâu thuẫn trong giáo trình</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>tr.1</td><td>Viết <b>hai giai đoạn</b> đo bản đồ đáy biển nhưng liệt kê <b>ba giai đoạn</b> (GĐ1, GĐ2, GĐ3).</td></tr>
+          <tr><td>2</td><td>tr.5–7</td><td>Diện tích đại dương ghi 3 số: <b>361,1</b> / <b>361,2</b> (B2.1) / <b>361,3</b> (B2.2) triệu km².</td></tr>
+          <tr><td>3</td><td>Bảng 2.2</td><td>4 đại dương cộng lại được <b>360,7</b>; tỷ lệ cộng được <b>99%</b>; Đại Tây Dương tính 91/361,3 ≈ <b>25,2%</b> (sách ghi 24,4%).</td></tr>
+          <tr><td>4</td><td>tr.16 vs B2.3</td><td>Lũ Bắc Bộ: tr.16 ghi <b>VIII–X</b>, Bảng 2.3 ghi sông Hồng <b>VI–X</b>.</td></tr>
+          <tr><td>5</td><td>tr.16 vs B2.3</td><td>Sông Hồng ngoài lãnh thổ: tr.16 ghi <b>57%</b>, tính từ Bảng 2.3 (145.965 vs 70.722) ≈ <b>51,5%</b>.</td></tr>
+          <tr><td>6</td><td>tr.17–19</td><td>Danh sách <b>7 hệ thống lớn</b> không có <b>sông Cả</b>, nhưng Bảng 2.3 lại có sông Cả.</td></tr>
+          <tr><td>7</td><td>H.2.7</td><td><b>Biển Đông</b> được sách minh họa là <b>biển mở</b>; nhiều tài liệu khác xếp là <b>nửa kín</b>.</td></tr>
+          <tr><td>8</td><td>tr.4</td><td><b>75/VBHN-BNNMT</b> được sách gọi là Thông tư; thực tế VBHN là <b>Văn bản hợp nhất</b>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Tỷ lệ bản đồ đáy biển & Văn bản <span class="badge">tr.1–4</span> <span class="badge">Ưu tiên 2</span></h2>
+        <p class="sub"><b>3 giai đoạn bản đồ địa hình đáy biển (tr.1):</b></p>
+        <ul style="padding-left:18px;font-size:0.9rem;margin-bottom:10px;">
+          <li><b>GĐ1:</b> <b>1/100.000 – 1/200.000</b> — toàn bộ lãnh hải, khảo sát địa chất, tìm &amp; đánh giá khoáng sản.</li>
+          <li><b>GĐ2:</b> <b>1/50.000</b> — ranh giới, hình dạng, kích thước mỏ.</li>
+          <li><b>GĐ3:</b> <b>1/25.000</b> — trữ lượng, kế hoạch khai thác.</li>
+        </ul>
+        <p class="sub"><b>6 Văn bản áp dụng (tr.4):</b></p>
+        <table style="font-size:0.84rem;">
+          <tr><td><b>TT 68/2015</b> (22/12/2015)</td><td>Đo trực tiếp địa hình 1:500, 1:1000, 1:2000, 1:5000</td></tr>
+          <tr><td><b>TT 36/2021</b> (22/12/2021)</td><td>Khảo sát luồng đường thủy nội địa</td></tr>
+          <tr><td><b>TT 49/2017</b> (01/6/2017)</td><td>Định mức KT-KT khảo sát đường thủy nội địa</td></tr>
+          <tr><td><b>75/VBHN</b> (29/8/2025)</td><td>Đo vẽ địa hình đáy biển 1/5000</td></tr>
+          <tr><td><b>NĐ 40/2016</b></td><td>Hướng dẫn Luật tài nguyên, MT biển &amp; hải đảo</td></tr>
+          <tr><td><b>QĐ 836/2021</b> (04/5/2021)</td><td>Sửa QĐ 2495: mực nước triều đặc trưng, triều cao &amp; mép nước thấp</td></tr>
+        </table>
+        <div class="key-box"><b>Key:</b> 36 luồng • 49 định mức • 68 địa hình • 75 đáy biển.</div>
+      </div>
+
+      <div class="card">
+        <h2>2.1.3 Mực nước, Geoid & Elipxoit <span class="badge">tr.13–14</span> <span class="badge">Ưu tiên 2</span></h2>
+        <ul style="padding-left:18px;font-size:0.9rem;">
+          <li>Bề mặt tự do của biển là <b>mặt mực</b>. Chỉ có trọng lực → trùng <b>geoid</b>.</li>
+          <li>Mặt đơn giản thay thế geoid: <b>elipxoit xoay</b>. Độ lệch giữa hai mặt: <b>không quá ±100 m</b>.</li>
+          <li>Geoid phức tạp do <b>tỷ trọng lớp trên vỏ Trái Đất phân bố không đều</b>.</li>
+          <li><b>9 nguyên nhân dao động mực nước:</b> lực ly tâm, triều, gió, dòng chảy, mật độ nước, dòng ven bờ, tan băng, áp suất khí quyển, bốc hơi.</li>
+          <li><b>Ôn đới:</b> bờ tây lục địa cao hơn bờ đông (gió hướng tây dồn nước). <b>Nhiệt đới:</b> ngược lại.</li>
+          <li>Biển <b>Baltic</b> cao hơn biển <b>Nhật Bản</b> <b>1,8 m</b>. Chuẩn độ cao quốc gia: <b>điểm 0</b>.</li>
+        </ul>
+        <div class="key-box"><b>4 nhóm việc kỹ sư (tr.1):</b> Chuẩn bị – Đo – Lưu – Bảo trì.<br><b>Mục tiêu 1.4 (tr.3–4):</b> a) LẤY dữ liệu — b) LÀM dữ liệu.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: TRẮC NGHIỆM BẪY -->
+  <section id="t5" class="panel-tab">
+    <div class="card quiz-box">
+      <div class="toolbar" style="justify-content:space-between;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn primary" id="modeSprintBtn" onclick="startQuiz('sprint10')">⚡ Sprint 10 câu (Ưu tiên 1)</button>
+          <button class="btn" id="modeAllBtn" onclick="startQuiz('all')">Tất cả (60)</button>
+          <button class="btn" id="modeP1Btn" onclick="startQuiz('p1')">Ưu tiên 1 (38)</button>
+          <button class="btn" id="modeP2Btn" onclick="startQuiz('p2')">Ưu tiên 2 (14)</button>
+          <button class="btn" id="modeP3Btn" onclick="startQuiz('p3')">Ưu tiên 3 (8)</button>
+          <button class="btn warn" id="modeWrongBtn" onclick="startQuiz('wrong')">Ôn câu sai (<span id="wrongCountBtn">0</span>)</button>
+        </div>
+        <button class="btn" onclick="resetWrongPool()">Xóa ds sai</button>
+      </div>
+
+      <div id="quizArea">
+        <div class="q-meta">
+          <span id="qProgress">Câu 1 / 10</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="streak-pill" id="qStreak">Chuỗi đúng: 0</span>
+            <span id="qScore">Đúng: 0 • Sai: 0</span>
+          </div>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="qProgFill" style="width:0%"></div></div>
+        <div class="q-text" id="qText"></div>
+        <div class="hint-box" id="qHint"></div>
+        <div id="qOptions"></div>
+        <div class="feedback" id="qFeedback"></div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn" id="hintBtn" onclick="showHint()">Gợi ý (phím H)</button>
+            <span style="font-size:0.78rem;color:var(--muted);">Phím tắt: 1–4 chọn đáp án • Enter câu tiếp</span>
+          </div>
+          <button class="btn primary" id="nextBtn" style="display:none;" onclick="nextQuestion()">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ===== TABS =====
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel-tab').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ===== TAB 1: OCEAN TABLE 2.2 =====
+const oceans = [
+  { name: 'Thái Bình Dương', area: 178.7, pct: '49,5%', vol: '707,1', depth: 3957,
+    note: 'Đứng #1 cả diện tích (49,5% — gần nửa đại dương thế giới), thể tích (707,1 triệu km³) lẫn độ sâu TB (3957 m).' },
+  { name: 'Đại Tây Dương', area: 91.0, pct: '24,4%', vol: '330,1', depth: 3602,
+    note: 'BẪY LỚN: Diện tích #2 (91 triệu km²) nhưng độ sâu TB tụt xuống #3 (3602 m, nông hơn Ấn Độ Dương 134 m). Chú ý mục 5: sách ghi 24,4% dù 91/361,3 ≈ 25,2%.' },
+  { name: 'Ấn Độ Dương', area: 76.2, pct: '21,0%', vol: '284,6', depth: 3736,
+    note: 'BẪY LỚN: Diện tích #3 (76,2 triệu km²) nhưng độ sâu TB vọt lên #2 (3736 m — sâu hơn cả TB thế giới 3704 m và sâu hơn Đại Tây Dương!).' },
+  { name: 'Bắc Băng Dương', area: 14.8, pct: '4,1%', vol: '16,7', depth: 1131,
+    note: 'Nhỏ nhất và nông nhất (#4 mọi chỉ số): 14,8 triệu km² (4,1%), thể tích 16,7 triệu km³, sâu TB 1131 m.' }
+];
+
+function renderOceanTable(mode) {
+  document.getElementById('sortAreaBtn').classList.toggle('active-toggle', mode === 'area');
+  document.getElementById('sortDepthBtn').classList.toggle('active-toggle', mode === 'depth');
+  const sorted = [...oceans].sort((a, b) => mode === 'area' ? b.area - a.area : b.depth - a.depth);
+  const tbody = document.getElementById('oceanTbody');
+  tbody.innerHTML = sorted.map((o, idx) => `
+    <tr class="clickable" onclick="inspectOcean('${o.name}', this)">
+      <td><b>#${idx + 1}</b></td>
+      <td><b>${o.name}</b></td>
+      <td>${String(o.area).replace('.', ',')} (${o.pct})</td>
+      <td>${o.vol}</td>
+      <td><b>${o.depth}</b></td>
+    </tr>
+  `).join('') + `
+    <tr style="background:rgba(56,189,248,0.08);font-weight:700;">
+      <td>Σ</td><td>Thế giới (sách ghi)</td><td>361,3</td><td>1338,5</td><td>3704</td>
+    </tr>`;
+}
+
+function inspectOcean(name, rowEl) {
+  document.querySelectorAll('#oceanTbody tr').forEach(r => r.classList.remove('selected'));
+  rowEl.classList.add('selected');
+  const o = oceans.find(x => x.name === name);
+  document.getElementById('oceanInspect').innerHTML = `<b>${o.name} (Bảng 2.2, tr.5–7):</b> ${o.note}`;
+}
+renderOceanTable('area');
+
+// ===== TAB 2: DEPTH ZONES =====
+const zones = [
+  {
+    title: '1. Vùng bờ (tr.7–13)',
+    depth: 'Chịu tác động trực tiếp của thủy triều',
+    desc: 'Ranh giới chuyển tiếp giữa đất liền và biển, mực nước lên xuống theo thủy triều.',
+    trap: 'Đừng nhầm vùng bờ với thềm lục địa (thềm kéo dài đến độ sâu 200 m).'
+  },
+  {
+    title: '2. Thềm lục địa (tr.7–13)',
+    depth: 'Từ bờ đến 200 m',
+    desc: 'Bề mặt tương đối ngang, có trũng, đồi, thung lũng ngầm.',
+    trap: 'Mốc chuẩn là 200 m (không phải 250 m hay 500 m).'
+  },
+  {
+    title: '3. Sườn lục địa (tr.7–13)',
+    depth: '200 – 2500 m',
+    desc: 'Dốc hơn thềm, bị các thung lũng ngầm chia cắt mạnh.',
+    trap: 'Mốc dưới là 2500 m (rất hay bị nhiễu với 2000 m hoặc 3000 m).'
+  },
+  {
+    title: '4. Đáy đại dương (tr.7–13)',
+    depth: '2500 – 6000 m',
+    desc: 'Gồm bình nguyên, sơn nguyên, núi ngầm (giữa đại dương nhô lên thành núi ngầm), bồn địa.',
+    trap: 'Giữa đại dương là núi ngầm nhô lên, KHÔNG phải nơi sâu nhất.'
+  },
+  {
+    title: '5. Vực thẳm (tr.7–13)',
+    depth: 'Trên 6000 m (vực Marian: 10.863 m)',
+    desc: 'Nơi sâu nhất đại dương, nằm ở rìa đại dương hoặc gần các dãy đảo.',
+    trap: 'Số giáo trình ghi vực Marian là 10.863 m (nhớ đúng số sách, không tự sửa thành 10.994 m).'
+  }
+];
+
+function selectZone(i) {
+  const btns = document.querySelectorAll('#depthBtns button');
+  btns.forEach((b, idx) => b.classList.toggle('active-toggle', idx === i));
+  for (let k = 0; k < 5; k++) {
+    const el = document.getElementById('z' + k);
+    el.setAttribute('stroke', k === i ? '#ffffff' : 'none');
+    el.setAttribute('stroke-width', k === i ? '2.5' : '0');
+  }
+  const z = zones[i];
+  document.getElementById('zoneDetail').innerHTML = `
+    <h3 style="margin-top:0;color:#fff;">${z.title}</h3>
+    <div style="margin:6px 0;"><span class="badge">${z.depth}</span></div>
+    <p style="font-size:0.92rem;margin:8px 0;">${z.desc}</p>
+    <div class="trap-box" style="margin:8px 0 0;"><b>Bẫy:</b> ${z.trap}</div>
+  `;
+}
+selectZone(0);
+
+// ===== TAB 3: STAT CARDS & RIVER MOUTHS =====
+function toggleAllStatCards(open) {
+  document.querySelectorAll('#riverStats .stat-card').forEach(c => c.classList.toggle('open', open));
+}
+function hideAllMouths(hide) {
+  document.querySelectorAll('.mouth-chip').forEach(c => {
+    c.classList.toggle('hidden-name', hide);
+    c.classList.remove('revealed');
+  });
+}
+function toggleMouth(el) {
+  if (el.classList.contains('hidden-name')) {
+    el.classList.remove('hidden-name');
+    el.classList.add('revealed');
+  } else {
+    el.classList.add('hidden-name');
+    el.classList.remove('revealed');
+  }
+}
+
+// ===== TAB 5: QUIZ ENGINE (60 CÂU — 100% GIÁO TRÌNH) =====
+const questionBank = [
+  // --- ƯU TIÊN 1: 2.1.1 ĐẠI DƯƠNG & BẢNG 2.1, 2.2 (10 CÂU) ---
+  {
+    id: 1, prio: 'p1', page: 'tr.5–7 (Bảng 2.1)',
+    q: 'Theo Bảng 2.1, tỷ lệ diện tích nước ở Nam bán cầu là bao nhiêu?',
+    options: [
+      { t: '81% (206,6 triệu km²)', ok: true },
+      { t: '60,6% (154,6 triệu km²)', why: '60,6% (154,6 triệu km²) là diện tích nước ở Bắc bán cầu.' },
+      { t: '70,8% (361,1 triệu km²)', why: '70,8% là tỷ lệ biển và đại dương trên toàn Trái Đất (đoạn văn tr.5).' },
+      { t: '39,4% (100,5 triệu km²)', why: '39,4% là diện tích đất ở Bắc bán cầu.' }
+    ],
+    key: 'Nam bán cầu là "bán cầu nước": nước 81% (206,6), đất chỉ 19% (48,5).'
+  },
+  {
+    id: 2, prio: 'p1', page: 'tr.5–7 (Bảng 2.1)',
+    q: 'Theo Bảng 2.1, diện tích đất và nước ở Bắc bán cầu lần lượt là:',
+    options: [
+      { t: 'Đất 100,5 triệu km² (39,4%) và nước 154,6 triệu km² (60,6%)', ok: true },
+      { t: 'Đất 48,5 triệu km² (19%) và nước 206,6 triệu km² (81%)', why: 'Đây là số liệu của Nam bán cầu.' },
+      { t: 'Đất 149,0 triệu km² và nước 361,2 triệu km²', why: 'Đây là tổng toàn cầu trong Bảng 2.1.' },
+      { t: 'Đất 149,1 triệu km² (29,2%) và nước 361,1 triệu km² (70,8%)', why: 'Đây là số liệu toàn Trái Đất ở đoạn văn tr.5.' }
+    ],
+    key: 'Bắc bán cầu: đất ~40% (100,5 / 39,4%), nước ~60% (154,6 / 60,6%).'
+  },
+  {
+    id: 3, prio: 'p1', page: 'tr.5',
+    q: 'Theo đoạn mở đầu mục 2.1.1 (tr.5), tổng diện tích Trái Đất và phần biển – đại dương là:',
+    options: [
+      { t: 'Trái Đất 510,2 triệu km²; biển, đại dương 361,1 triệu km² (70,8%)', ok: true },
+      { t: 'Trái Đất 510,2 triệu km²; biển, đại dương 149,1 triệu km² (29,2%)', why: '149,1 triệu km² (29,2%) là phần ĐẤT liền, không phải biển.' },
+      { t: 'Trái Đất 361,3 triệu km²; biển, đại dương 178,7 triệu km² (49,5%)', why: '361,3 là tổng đại dương (Bảng 2.2), còn 178,7 (49,5%) là Thái Bình Dương.' },
+      { t: 'Trái Đất 510,2 triệu km²; biển, đại dương 206,6 triệu km² (81%)', why: '206,6 triệu km² (81%) là phần nước ở riêng Nam bán cầu.' }
+    ],
+    key: 'Trái Đất 510,2 = Biển 361,1 (70,8%) + Đất 149,1 (29,2%).'
+  },
+  {
+    id: 4, prio: 'p1', page: 'tr.5–7 (Bảng 2.2)',
+    q: 'Thứ tự các đại dương theo ĐỘ SÂU TRUNG BÌNH giảm dần là:',
+    options: [
+      { t: 'Thái Bình Dương → Ấn Độ Dương → Đại Tây Dương → Bắc Băng Dương', ok: true },
+      { t: 'Thái Bình Dương → Đại Tây Dương → Ấn Độ Dương → Bắc Băng Dương', why: 'Đây là thứ tự theo DIỆN TÍCH (và thể tích), không phải độ sâu.' },
+      { t: 'Thái Bình Dương → Ấn Độ Dương → Bắc Băng Dương → Đại Tây Dương', why: 'Bắc Băng Dương nông nhất (1131 m), luôn đứng cuối.' },
+      { t: 'Đại Tây Dương → Thái Bình Dương → Ấn Độ Dương → Bắc Băng Dương', why: 'Thái Bình Dương luôn #1 (3957 m).' }
+    ],
+    key: 'Diện tích: Thái–Đại–Ấn–Băng; Độ sâu: Thái–Ấn–Đại–Băng (đổi chỗ Ấn và Đại).'
+  },
+  {
+    id: 5, prio: 'p1', page: 'tr.5–7 (Bảng 2.2)',
+    q: 'Độ sâu trung bình của đại dương thế giới theo Bảng 2.2 là bao nhiêu?',
+    options: [
+      { t: '3704 m', ok: true },
+      { t: '3736 m', why: '3736 m là độ sâu TB của Ấn Độ Dương.' },
+      { t: '3602 m', why: '3602 m là độ sâu TB của Đại Tây Dương.' },
+      { t: '3957 m', why: '3957 m là độ sâu TB của Thái Bình Dương.' }
+    ],
+    key: 'Thế giới 3704 m — kẹp đúng giữa Ấn Độ Dương (3736) và Đại Tây Dương (3602).'
+  },
+  {
+    id: 6, prio: 'p1', page: 'tr.5–7 (Bảng 2.2)',
+    q: 'Theo Bảng 2.2, diện tích, thể tích và độ sâu TB của Thái Bình Dương lần lượt là:',
+    options: [
+      { t: '178,7 triệu km² (49,5%) • 707,1 triệu km³ • 3957 m', ok: true },
+      { t: '91 triệu km² (24,4%) • 330,1 triệu km³ • 3602 m', why: 'Đây là số liệu của Đại Tây Dương.' },
+      { t: '76,2 triệu km² (21,0%) • 284,6 triệu km³ • 3736 m', why: 'Đây là số liệu của Ấn Độ Dương.' },
+      { t: '361,3 triệu km² • 1338,5 triệu km³ • 3704 m', why: 'Đây là số liệu tổng Thế giới.' }
+    ],
+    key: 'Thái Bình Dương chiếm gần nửa đại dương (49,5% = 178,7), thể tích 707,1, sâu 3957 m.'
+  },
+  {
+    id: 7, prio: 'p1', page: 'tr.5–7 (Bảng 2.2)',
+    q: 'Theo Bảng 2.2, số liệu của Bắc Băng Dương là:',
+    options: [
+      { t: 'Diện tích 14,8 triệu km² (4,1%) • thể tích 16,7 triệu km³ • sâu TB 1131 m', ok: true },
+      { t: 'Diện tích 76,2 triệu km² (21,0%) • thể tích 284,6 triệu km³ • sâu TB 3736 m', why: 'Đây là số liệu của Ấn Độ Dương.' },
+      { t: 'Diện tích 14,8 triệu km² (4,1%) • thể tích 16,7 triệu km³ • sâu TB 3602 m', why: '3602 m là độ sâu TB của Đại Tây Dương; Bắc Băng Dương chỉ 1131 m.' },
+      { t: 'Diện tích 48,5 triệu km² (19%) • thể tích 16,7 triệu km³ • sâu TB 1131 m', why: '48,5 triệu km² (19%) là diện tích đất ở Nam bán cầu (Bảng 2.1).' }
+    ],
+    key: 'Bắc Băng Dương nhỏ và nông nhất: 14,8 (4,1%) – 16,7 – 1131 m.'
+  },
+  {
+    id: 8, prio: 'p1', page: 'tr.5–7 (Bảng 2.2)',
+    q: 'So sánh Đại Tây Dương và Ấn Độ Dương theo Bảng 2.2, phát biểu nào ĐÚNG?',
+    options: [
+      { t: 'Đại Tây Dương rộng hơn (91 vs 76,2 triệu km²) nhưng nông hơn (3602 vs 3736 m)', ok: true },
+      { t: 'Đại Tây Dương vừa rộng hơn vừa sâu hơn Ấn Độ Dương', why: 'Sai độ sâu: Đại Tây Dương (3602 m) nông hơn Ấn Độ Dương (3736 m).' },
+      { t: 'Ấn Độ Dương rộng hơn (91 vs 76,2 triệu km²) và sâu hơn (3736 vs 3602 m)', why: 'Sai diện tích: 91 triệu km² là Đại Tây Dương, 76,2 là Ấn Độ Dương.' },
+      { t: 'Hai đại dương có độ sâu trung bình bằng nhau là 3704 m', why: '3704 m là độ sâu TB của toàn thế giới.' }
+    ],
+    key: 'Đại Tây rộng hơn (91 > 76,2), nhưng Ấn Độ sâu hơn (3736 > 3602).'
+  },
+  {
+    id: 9, prio: 'p1', page: 'tr.5–7',
+    q: 'Ranh giới quy ước giữa các đại dương gồm những đường nào?',
+    options: [
+      { t: 'Vòng Bắc cực; kinh tuyến qua mũi nam đảo Tasmania, mũi Kim (Nam Phi), mũi Horn (Nam Mỹ)', ok: true },
+      { t: 'Bờ lục địa và các đảo', why: 'Bờ lục địa và đảo là ranh giới TỰ NHIÊN, không phải quy ước.' },
+      { t: 'Đường xích đạo và vòng Nam cực', why: 'Sách không dùng xích đạo hay vòng Nam cực làm ranh giới đại dương.' },
+      { t: 'Kinh tuyến gốc 0° và kinh tuyến 180°', why: 'Sách quy ước theo vòng Bắc cực và 3 mũi cực nam (Tasmania, Kim, Horn).' }
+    ],
+    key: 'Tự nhiên = bờ lục địa, đảo. Quy ước = vòng Bắc cực + 3 mũi nam: Tasmania, Kim, Horn.'
+  },
+  {
+    id: 10, prio: 'p1', page: 'tr.5–7 & Mục 5',
+    q: 'Điểm tự mâu thuẫn của giáo trình về tổng diện tích đại dương và Bảng 2.2 là gì?',
+    options: [
+      { t: 'Ghi 3 số 361,1 / 361,2 / 361,3; cộng 4 đại dương Bảng 2.2 chỉ được 360,7 và tổng % là 99%', ok: true },
+      { t: 'Ghi Bắc Băng Dương sâu hơn Ấn Độ Dương', why: 'Sách ghi đúng Bắc Băng Dương 1131 m, Ấn Độ Dương 3736 m.' },
+      { t: 'Ghi tổng thể tích Thế giới nhỏ hơn Thái Bình Dương', why: 'Sách ghi Thế giới 1338,5 > Thái Bình Dương 707,1 triệu km³.' },
+      { t: 'Ghi Nam bán cầu ít nước hơn Bắc bán cầu', why: 'Sách ghi đúng Nam 81% > Bắc 60,6%.' }
+    ],
+    key: 'Bẫy sách: 361,1 (chữ) / 361,2 (B2.1) / 361,3 (B2.2); cộng 4 ĐD = 360,7; % = 99%; Đại Tây 91/361,3 ≈ 25,2% nhưng ghi 24,4%.'
+  },
+
+  // --- ƯU TIÊN 1: 2.1.2 ĐỘ SÂU ĐÁY & PHÂN LOẠI BIỂN (10 CÂU) ---
+  {
+    id: 11, prio: 'p1', page: 'tr.7–13',
+    q: 'Độ sâu và đặc điểm của đới THỀM LỤC ĐỊA theo sách là:',
+    options: [
+      { t: 'Đến 200 m; bề mặt ngang, có trũng, đồi, thung lũng ngầm', ok: true },
+      { t: '200–2500 m; thung lũng ngầm chia cắt', why: 'Đây là đặc điểm của Sườn lục địa.' },
+      { t: '2500–6000 m; bình nguyên, sơn nguyên, núi, bồn địa', why: 'Đây là đặc điểm của Đáy đại dương.' },
+      { t: 'Chịu tác động trực tiếp của thủy triều', why: 'Đây là đặc điểm của Vùng bờ.' }
+    ],
+    key: 'Thềm lục địa = đến 200 m, phẳng ngang, có trũng – đồi – thung lũng ngầm.'
+  },
+  {
+    id: 12, prio: 'p1', page: 'tr.7–13',
+    q: 'Theo sách, giới hạn độ sâu của SƯỜN LỤC ĐỊA là:',
+    options: [
+      { t: '200 – 2500 m (thung lũng ngầm chia cắt)', ok: true },
+      { t: 'Đến 200 m', why: 'Đến 200 m là Thềm lục địa.' },
+      { t: '2500 – 6000 m', why: '2500 – 6000 m là Đáy đại dương.' },
+      { t: 'Trên 6000 m', why: 'Trên 6000 m là Vực thẳm.' }
+    ],
+    key: 'Nhớ trục mốc: 0 → Thềm 200 → Sườn 2500 → Đáy 6000 → Vực >6000.'
+  },
+  {
+    id: 13, prio: 'p1', page: 'tr.7–13',
+    q: 'Đới ĐÁY ĐẠI DƯƠNG có độ sâu và các dạng địa hình nào?',
+    options: [
+      { t: '2500 – 6000 m; gồm bình nguyên, sơn nguyên, núi, bồn địa', ok: true },
+      { t: '200 – 2500 m; bị thung lũng ngầm chia cắt', why: 'Đây là Sườn lục địa.' },
+      { t: 'Trên 6000 m; nơi có vực Marian 10.863 m', why: 'Đây là đới Vực thẳm.' },
+      { t: 'Đến 200 m; bề mặt ngang, có trũng, đồi', why: 'Đây là Thềm lục địa.' }
+    ],
+    key: 'Đáy đại dương = 2500–6000 m (bình nguyên, sơn nguyên, núi, bồn địa).'
+  },
+  {
+    id: 14, prio: 'p1', page: 'tr.7–13',
+    q: 'Vực thẳm Marian trong giáo trình ghi độ sâu bao nhiêu và đới vực thẳm bắt đầu từ độ sâu nào?',
+    options: [
+      { t: 'Marian 10.863 m; đới vực thẳm trên 6000 m', ok: true },
+      { t: 'Marian 10.863 m; đới vực thẳm từ 2500 m', why: '2500 m là ranh giới giữa Sườn và Đáy đại dương.' },
+      { t: 'Marian 6.000 m; đới vực thẳm trên 2500 m', why: '6000 m là ngưỡng bắt đầu vực thẳm, không phải độ sâu Marian.' },
+      { t: 'Marian 3.957 m; đới vực thẳm trên 6000 m', why: '3957 m là độ sâu trung bình của Thái Bình Dương (Bảng 2.2).' }
+    ],
+    key: 'Vực thẳm > 6000 m; Marian trong sách đúng số 10.863 m.'
+  },
+  {
+    id: 15, prio: 'p1', page: 'tr.7–13',
+    q: 'Phát biểu nào ĐÚNG về hình thái chung của đáy đại dương trong sách?',
+    options: [
+      { t: 'Giữa đại dương nhô thành núi ngầm; nơi sâu nhất ở rìa hoặc gần dãy đảo', ok: true },
+      { t: 'Giữa đại dương là nơi sâu nhất; hai bên rìa luôn nông nhất', why: 'Ngược hoàn toàn với sách — đây là bẫy rất hay nhầm.' },
+      { t: 'Đáy đại dương hoàn toàn phẳng, không có núi hay bồn địa', why: 'Đáy (2500–6000 m) có đủ bình nguyên, sơn nguyên, núi, bồn địa.' },
+      { t: 'Vùng bờ nằm ở độ sâu 200–2500 m', why: 'Vùng bờ chịu thủy triều; 200–2500 m là Sườn lục địa.' }
+    ],
+    key: 'Giữa ĐD = núi ngầm nhô lên; Sâu nhất = ở rìa hoặc gần dãy đảo.'
+  },
+  {
+    id: 16, prio: 'p1', page: 'tr.7–13',
+    q: 'Nhóm nào sau đây gồm toàn các BIỂN KÍN theo giáo trình?',
+    options: [
+      { t: 'Địa Trung Hải, Hồng Hải, Hắc Hải, Ban Tích', ok: true },
+      { t: 'Nhật Bản, Bắc Hải, Caribbean', why: 'Đây là các ví dụ của Biển nửa kín.' },
+      { t: 'Java', why: 'Java là ví dụ của Biển giữa các đảo.' },
+      { t: 'Arabi, Baren, Biển Đông', why: 'Đây là các ví dụ của Biển mở trong sách.' }
+    ],
+    key: 'Biển kín: gần như bao 4 phía, thông qua eo (Địa Trung Hải, Hồng Hải, Hắc Hải, Ban Tích).'
+  },
+  {
+    id: 17, prio: 'p1', page: 'tr.7–13',
+    q: 'BIỂN NỬA KÍN có đặc điểm và ví dụ nào trong giáo trình?',
+    options: [
+      { t: 'Lục địa bao một phần, còn lại bán đảo/dãy đảo — VD: Nhật Bản, Bắc Hải, Caribbean (H.2.5)', ok: true },
+      { t: 'Gần như bao 4 phía, thông qua eo — VD: Địa Trung Hải (H.2.4)', why: 'Đây là Biển kín.' },
+      { t: 'Vòng cung đảo bao — VD: Java (H.2.6)', why: 'Đây là Biển giữa các đảo.' },
+      { t: 'Rìa lục địa, mở ra đại dương — VD: Arabi, Baren, Biển Đông (H.2.7)', why: 'Đây là Biển mở.' }
+    ],
+    key: 'Nửa kín = 1 phần lục địa + phần còn lại bán đảo/dãy đảo (Nhật Bản, Bắc Hải, Caribbean).'
+  },
+  {
+    id: 18, prio: 'p1', page: 'tr.7–13',
+    q: 'Biển được vòng cung đảo bao quanh (như biển Java — H.2.6) thuộc loại nào?',
+    options: [
+      { t: 'Biển giữa các đảo', ok: true },
+      { t: 'Biển kín', why: 'Biển kín gần như bị bao 4 phía và thông qua eo.' },
+      { t: 'Biển nửa kín', why: 'Biển nửa kín có lục địa bao một phần, phần còn lại là bán đảo/dãy đảo.' },
+      { t: 'Biển mở', why: 'Biển mở nằm ở rìa lục địa, mở ra đại dương.' }
+    ],
+    key: 'Vòng cung đảo bao = Biển giữa các đảo (VD duy nhất sách nêu: Java).'
+  },
+  {
+    id: 19, prio: 'p1', page: 'tr.7–13 & Mục 5',
+    q: 'Trong sách, Hình 2.7 lấy biển nào minh họa cho BIỂN MỞ (và có lưu ý gì ở mục 5)?',
+    options: [
+      { t: 'Biển Đông — sách minh họa biển mở, nhưng nhiều tài liệu khác xếp là nửa kín', ok: true },
+      { t: 'Biển Địa Trung Hải — sách minh họa biển mở', why: 'H.2.4 minh họa Địa Trung Hải là biển kín.' },
+      { t: 'Biển Caribbean — sách minh họa biển mở', why: 'H.2.5 minh họa Caribbean là biển nửa kín.' },
+      { t: 'Biển Java — sách minh họa biển mở', why: 'H.2.6 minh họa Java là biển giữa các đảo.' }
+    ],
+    key: 'H.2.4 Kín (Địa Trung Hải) • H.2.5 Nửa kín (Caribbean) • H.2.6 Giữa đảo (Java) • H.2.7 Mở (Biển Đông).'
+  },
+  {
+    id: 20, prio: 'p1', page: 'tr.7–13',
+    q: 'Theo mục 2.1.2, biển được phân loại dựa trên tiêu chí nào?',
+    options: [
+      { t: 'Mức độ tách biệt (với đại dương)', ok: true },
+      { t: 'Độ mặn của nước biển', why: 'Sách phân loại 4 loại biển theo mức độ tách biệt, không theo độ mặn.' },
+      { t: 'Độ sâu trung bình đáy biển', why: 'Độ sâu dùng để chia 5 đới địa hình đáy, không dùng chia 4 loại biển.' },
+      { t: 'Vĩ độ địa lý (ôn đới / nhiệt đới)', why: 'Ôn đới/nhiệt đới dùng khi xét chênh lệch mực nước do gió (mục 2.1.3).' }
+    ],
+    key: 'Biển là bộ phận lớn ở rìa đại dương, phân loại theo MỨC ĐỘ TÁCH BIỆT.'
+  },
+
+  // --- ƯU TIÊN 1: 2.2.1 SÔNG NGÒI VN, CỬA SÔNG, MÙA LŨ (18 CÂU) ---
+  {
+    id: 21, prio: 'p1', page: 'tr.14–15',
+    q: 'Đặc điểm hướng chảy và hình thái sông già – sông trẻ ở Việt Nam theo địa hình là:',
+    options: [
+      { t: 'Hướng Tây Bắc – Đông Nam và vòng cung; sông già êm, uốn lượn; sông trẻ xiết, hẹp, nhiều thác', ok: true },
+      { t: 'Hướng Đông Bắc – Tây Nam; sông già xiết, hẹp; sông trẻ êm, uốn lượn', why: 'Ngược cả hướng chính lẫn đặc điểm sông già – sông trẻ.' },
+      { t: 'Hướng Bắc – Nam hoàn toàn; đổi từ từ từ núi xuống đồng bằng', why: 'Sách ghi hướng TB–ĐN và vòng cung; đổi ĐỘT NGỘT từ núi xuống đồng bằng.' },
+      { t: 'Hướng Tây – Đông; nham thạch không ảnh hưởng hình thái sông', why: 'Sách nêu rõ nham thạch, nền móng ảnh hưởng hình thái.' }
+    ],
+    key: 'TB–ĐN + vòng cung → Biển Đông; Già = êm, uốn lượn; Trẻ = xiết, hẹp, nhiều thác.'
+  },
+  {
+    id: 22, prio: 'p1', page: 'tr.14–15',
+    q: 'Cấu tạo của một hệ thống sông theo giáo trình gồm:',
+    options: [
+      { t: 'Sông chính + phụ lưu (đổ vào) + chi lưu (chia ra)', ok: true },
+      { t: 'Sông chính + phụ lưu (chia ra) + chi lưu (đổ vào)', why: 'Ngược nghĩa: PHỤ lưu đổ vào, CHI lưu chia ra.' },
+      { t: 'Chỉ gồm sông chính và cửa sông', why: 'Thiếu phụ lưu và chi lưu.' },
+      { t: 'Sông già + sông trẻ + đầm phá', why: 'Đây không phải cấu tạo hệ thống sông.' }
+    ],
+    key: 'Nhớ mẹo (diễn giải thêm): PHỤ là góp (đổ vào), CHI là chia (chia ra).'
+  },
+  {
+    id: 23, prio: 'p1', page: 'tr.14–15',
+    q: 'Nhóm nào sau đây gồm ĐÚNG 4 cửa của hệ thống SÔNG HỒNG?',
+    options: [
+      { t: 'Trà Lý, Ba Lạt, Lạch Giang, Đáy', ok: true },
+      { t: 'Nam Triệu, Cấm, Văn Úc, Thái Bình', why: 'Đây là 4 cửa của hệ thống sông Thái Bình.' },
+      { t: 'Ba Lạt, Cấm, Văn Úc, Đáy', why: 'Trộn nhầm Cấm và Văn Úc (sông Thái Bình) vào sông Hồng.' },
+      { t: 'Tiểu, Đại, Ba Lai, Hàm Luông', why: 'Đây là 4 trong 9 cửa của sông Cửu Long.' }
+    ],
+    key: 'Hồng (4): Trà Lý – Ba Lạt – Lạch Giang – Đáy.'
+  },
+  {
+    id: 24, prio: 'p1', page: 'tr.14–15',
+    q: 'Nhóm nào sau đây gồm ĐÚNG 4 cửa của hệ thống SÔNG THÁI BÌNH?',
+    options: [
+      { t: 'Nam Triệu, Cấm, Văn Úc, Thái Bình', ok: true },
+      { t: 'Trà Lý, Ba Lạt, Lạch Giang, Đáy', why: 'Đây là 4 cửa của sông Hồng.' },
+      { t: 'Cầu, Thương, Lục Nam, Thái Bình', why: 'Cầu, Thương, Lục Nam là 3 PHỤ LƯU của sông Thái Bình (Bảng 2.3), không phải cửa sông.' },
+      { t: 'Nam Triệu, Trà Lý, Văn Úc, Thái Bình', why: 'Trà Lý là cửa của sông Hồng, không phải Thái Bình.' }
+    ],
+    key: 'Thái Bình (4 cửa): Nam Triệu – Cấm – Văn Úc – Thái Bình (đừng lẫn với 3 phụ lưu Cầu–Thương–Lục Nam).'
+  },
+  {
+    id: 25, prio: 'p1', page: 'tr.14–15',
+    q: 'Cửa sông nào sau đây KHÔNG thuộc 9 cửa của sông Cửu Long?',
+    options: [
+      { t: 'Lạch Giang', ok: true },
+      { t: 'Cung Hầu', why: 'Cung Hầu thuộc 9 cửa sông Cửu Long.' },
+      { t: 'Bát Xắc', why: 'Bát Xắc thuộc 9 cửa sông Cửu Long.' },
+      { t: 'Trạnh Đề', why: 'Trạnh Đề thuộc 9 cửa sông Cửu Long.' }
+    ],
+    key: 'Lạch Giang thuộc sông Hồng. Cửu Long (9): Tiểu, Đại, Ba Lai, Hàm Luông, Cổ Chiên, Cung Hầu, Định An, Bát Xắc, Trạnh Đề.'
+  },
+  {
+    id: 26, prio: 'p1', page: 'tr.15–16',
+    q: 'Việt Nam có bao nhiêu sông dài hơn 10 km, gồm mấy sông chính và mấy phụ lưu?',
+    options: [
+      { t: '2.360 sông: 106 sông chính và 2.254 phụ lưu', ok: true },
+      { t: '2.360 sông: 254 sông chính và 2.106 phụ lưu', why: 'Tráo số: đúng là 106 chính + 2.254 phụ lưu.' },
+      { t: '2.254 sông: 106 sông chính và 2.148 phụ lưu', why: '2.254 chỉ là số phụ lưu, tổng là 2.360.' },
+      { t: '1.149 sông: 106 sông chính và 1.043 phụ lưu', why: '1.149 km là chiều dài sông Hồng (Bảng 2.3).' }
+    ],
+    key: '2.360 sông (>10 km) = 106 chính + 2.254 phụ lưu.'
+  },
+  {
+    id: 27, prio: 'p1', page: 'tr.15–16',
+    q: 'Tỷ lệ chiều dài các con sông Việt Nam (10–50 km / 50–100 km / trên 100 km) lần lượt là:',
+    options: [
+      { t: '91% / 6% / 2%', ok: true },
+      { t: '76% / 20% / 4%', why: '76% là tỷ lệ dòng chảy mặt.' },
+      { t: '57% / 38% / 5%', why: '57% và 38% là lưu vực ngoài lãnh thổ của sông Hồng và sông Mã.' },
+      { t: '60% / 30% / 10%', why: 'Sai số sách; sông nhỏ ngắn (10–50 km) chiếm tới 91%.' }
+    ],
+    key: 'Đa số sông VN nhỏ và ngắn: 91% (10–50 km) • 6% (50–100 km) • 2% (>100 km).'
+  },
+  {
+    id: 28, prio: 'p1', page: 'tr.15–16',
+    q: 'Mật độ sông TB cả nước, khoảng cách trung bình có 1 dòng chảy và khoảng cách bờ biển có 1 cửa sông là:',
+    options: [
+      { t: '1 km/km² • 600–1000 m có 1 dòng chảy • 20 km bờ biển có 1 cửa sông', ok: true },
+      { t: '4 km/km² • 200–500 m có 1 dòng chảy • 10 km bờ biển có 1 cửa sông', why: 'Trên 4 km/km² chỉ là mật độ ở riêng vùng cửa sông Hồng và Cửu Long.' },
+      { t: '0,5 km/km² • 600–1000 m có 1 dòng chảy • 50 km bờ biển có 1 cửa sông', why: 'Dưới 0,5 km/km² là vùng ít mưa; cửa sông TB là 20 km.' },
+      { t: '1 km/km² • 20 km có 1 dòng chảy • 600–1000 m có 1 cửa sông', why: 'Đảo ngược dòng chảy (600–1000 m) và cửa sông (20 km).' }
+    ],
+    key: 'Bộ ba chuẩn: 1 km/km² — 600–1000 m (1 dòng) — 20 km bờ biển (1 cửa).'
+  },
+  {
+    id: 29, prio: 'p1', page: 'tr.16',
+    q: 'Tỷ lệ lưu vực nằm NGOÀI lãnh thổ Việt Nam của các sông Cửu Long, Hồng, Mã, Cả (tr.16) lần lượt là:',
+    options: [
+      { t: '91% • 57% • 38% • 34,8%', ok: true },
+      { t: '57% • 91% • 34,8% • 38%', why: 'Tráo thứ tự Cửu Long (91%) với Hồng (57%) và Mã (38%) với Cả (34,8%).' },
+      { t: '91% • 51,5% • 38% • 34,8%', why: '51,5% là số tính lại từ Bảng 2.3 (mục 5); tr.16 ghi trực tiếp là 57%.' },
+      { t: '76% • 40,3% • 38% • 34,8%', why: '76% là dòng mặt; 40,3% là lượng nước sinh trong nước.' }
+    ],
+    key: 'Ngoài lãnh thổ (tr.16): Cửu Long 91% > Hồng 57% > Mã 38% > Cả 34,8%.'
+  },
+  {
+    id: 30, prio: 'p1', page: 'tr.16',
+    q: 'Nhóm sông nào sau đây chảy RA NGOÀI lãnh thổ Việt Nam?',
+    options: [
+      { t: 'Kỳ Cùng – Bằng Giang, Nậm Rốm, Xê Bang Hiên, Xê San, Xrê Pốc', ok: true },
+      { t: 'Hồng, Mã, Cả, Cửu Long', why: 'Đây là các sông có lưu vực lớn từ ngoài đổ VÀO Việt Nam.' },
+      { t: 'Thái Bình, Thu Bồn, Ba (Đà Rằng), Đồng Nai', why: 'Đây là các hệ thống sông lớn đổ ra Biển Đông.' },
+      { t: 'Đà, Lô, Thao', why: 'Đây là 3 nhánh lớn của hệ thống sông Hồng.' }
+    ],
+    key: '5 sông chảy ra ngoài: Kỳ Cùng–Bằng Giang, Nậm Rốm, Xê Bang Hiên, Xê San, Xrê Pốc.'
+  },
+  {
+    id: 31, prio: 'p1', page: 'tr.16',
+    q: 'Tổng lượng nước sông ngòi Việt Nam và tỷ lệ sinh trong nước – chảy ra ngoài – dòng mặt là:',
+    options: [
+      { t: '26.000 m³/s (839 tỷ m³/năm = 2,5 tr m³/km²); trong nước 40,3%; ra ngoài 1%; dòng mặt 76%', ok: true },
+      { t: '26.000 m³/s (839 tỷ m³/năm); trong nước 76%; ra ngoài 40,3%; dòng mặt 1%', why: 'Đảo lung tung 3 tỷ lệ: trong nước 40,3%, ra ngoài 1%, dòng mặt 76%.' },
+      { t: '13.565 m³/s (200 triệu tấn/năm); trong nước 40,3%; ra ngoài 1%', why: '13.565 m³/s là lưu lượng TB sông Cửu Long; 200 triệu tấn/năm là phù sa.' },
+      { t: '26.000 m³/s (839 tỷ m³/năm); trong nước 59,7%; ra ngoài 10%', why: 'Sai số sách: sinh trong nước 40,3%, chảy ra ngoài 1%.' }
+    ],
+    key: '26.000 m³/s = 839 tỷ m³/năm = 2,5 tr m³/km² | Trong nước 40,3% • Ra ngoài 1% • Dòng mặt 76%.'
+  },
+  {
+    id: 32, prio: 'p1', page: 'tr.16',
+    q: 'Môđun dòng chảy trung bình cả nước, cực đại (Thu Bồn) và cực tiểu (Cái Phan Thiết) lần lượt là:',
+    options: [
+      { t: '30 • 75 • 10 l/s/km²', ok: true },
+      { t: '30 • 225 • 10 l/s/km²', why: '225 (tấn/km²/năm) là hệ số xâm thực trung bình.' },
+      { t: '75 • 30 • 10 l/s/km²', why: 'Ngược TB (30) và Thu Bồn (75).' },
+      { t: '30 • 1168 • 10 l/s/km²', why: '1168 là xâm thực max ở sông Đà tại Hòa Bình.' }
+    ],
+    key: 'Môđun (l/s/km²): TB 30 — Thu Bồn 75 (cao) — Cái Phan Thiết 10 (thấp).'
+  },
+  {
+    id: 33, prio: 'p1', page: 'tr.16',
+    q: 'Hệ số xâm thực trung bình, cực đại và tổng lượng phù sa hàng năm của sông ngòi VN là:',
+    options: [
+      { t: 'Xâm thực 225 tấn/km²/năm (max 1168 sông Đà tại Hòa Bình); phù sa 200 triệu tấn/năm', ok: true },
+      { t: 'Xâm thực 1860 tấn/km²/năm (max 1530); phù sa 839 triệu tấn/năm', why: '1860 và 1530 (g/m³) là ĐỘ ĐỤC mùa lũ; 839 tỷ m³ là tổng lượng nước.' },
+      { t: 'Xâm thực 200 tấn/km²/năm (max 1080); phù sa 225 triệu tấn/năm', why: 'Tráo 225 (xâm thực) và 200 triệu tấn (phù sa); 1080 là độ đục Kỳ Cùng.' },
+      { t: 'Xâm thực 30 tấn/km²/năm (max 75); phù sa 200 triệu tấn/năm', why: '30 và 75 (l/s/km²) là môđun dòng chảy.' }
+    ],
+    key: 'Xâm thực 225 (max 1168 Đà–Hòa Bình); Phù sa 200 triệu tấn/năm.'
+  },
+  {
+    id: 34, prio: 'p1', page: 'tr.16',
+    q: 'Độ đục mùa lũ (g/m³) của Kỳ Cùng, sông Hồng và sông Đà tại Hòa Bình lần lượt là:',
+    options: [
+      { t: '1080 • 1530 • 1860 g/m³', ok: true },
+      { t: '1860 • 1530 • 1080 g/m³', why: 'Ngược thứ tự: Kỳ Cùng thấp nhất (1080), Đà tại Hòa Bình cao nhất (1860).' },
+      { t: '225 • 1168 • 1860 g/m³', why: '225 và 1168 là hệ số xâm thực (tấn/km²/năm), không phải độ đục.' },
+      { t: '1080 • 1168 • 1530 g/m³', why: '1168 là xâm thực max ở Đà–Hòa Bình, còn độ đục Đà–Hòa Bình là 1860 g/m³.' }
+    ],
+    key: 'Độ đục tăng dần: Kỳ Cùng 1080 → Hồng 1530 → Đà (Hòa Bình) 1860 g/m³.'
+  },
+  {
+    id: 35, prio: 'p1', page: 'tr.16',
+    q: 'Mật độ lưới sông (km/km²) ở vùng đá vôi, nơi mưa rất lớn (Phan Xi Păng, Bắc Quang, Móng Cái, Bạch Mã) và cửa sông Hồng–Cửu Long lần lượt là:',
+    options: [
+      { t: '0,3 • 1,5–2 • trên 4 km/km²', ok: true },
+      { t: 'Dưới 0,5 • 0,5–1 • 1,5–2 km/km²', why: 'Dưới 0,5 là vùng ít mưa; 0,5–1 là đa số cả nước.' },
+      { t: '0,3 • 0,5–1 • trên 4 km/km²', why: '0,5–1 là mật độ đa số; nơi mưa rất lớn là 1,5–2.' },
+      { t: '0,5–1 • 1,5–2 • trên 4 km/km²', why: 'Đá vôi là 0,3 (thấp nhất vì nước thấm xuống đất).' }
+    ],
+    key: 'Đá vôi 0,3 < Ít mưa <0,5 < Đa số 0,5–1 < Mưa rất lớn 1,5–2 < Cửa Hồng & Cửu Long >4.'
+  },
+  {
+    id: 36, prio: 'p1', page: 'tr.16',
+    q: 'Thời gian và tỷ lệ lượng nước của mùa LŨ và mùa CẠN ở sông ngòi Việt Nam là:',
+    options: [
+      { t: 'Lũ 4–5 tháng (60–90%, TB 70–80%); Cạn 6–9 tháng (20–30%)', ok: true },
+      { t: 'Lũ 6–9 tháng (60–90%); Cạn 4–5 tháng (20–30%)', why: 'Ngược thời gian: lũ ngắn (4–5 tháng) nhưng nhiều nước; cạn dài (6–9 tháng).' },
+      { t: 'Lũ 4–5 tháng (20–30%); Cạn 6–9 tháng (70–80%)', why: 'Ngược tỷ lệ nước giữa lũ và cạn.' },
+      { t: 'Lũ 3 tháng (50%); Cạn 9 tháng (50%)', why: 'Sai số sách.' }
+    ],
+    key: 'Lũ ngắn nhưng dữ: 4–5 tháng, 60–90% (TB 70–80%). Cạn dài: 6–9 tháng, 20–30%.'
+  },
+  {
+    id: 37, prio: 'p1', page: 'tr.16',
+    q: 'Vì sao mùa lũ ở Việt Nam chậm dần từ Bắc vào Nam, và thứ tự thời gian lũ đúng theo tr.16 là gì?',
+    options: [
+      { t: 'Do dải hội tụ nhiệt đới lùi dần: ĐB Bắc Bộ VIII–X; Nghệ Tĩnh VII–XI; Bình Trị Thiên VIII–XII; Nam TB IX–XII; Bình Thuận→Nam Bộ VII–XI', ok: true },
+      { t: 'Do thủy triều lùi dần: ĐB Bắc Bộ VI–X; Nam TB VII–XI', why: 'Sai nguyên nhân (phải là dải hội tụ nhiệt đới) và sai tháng Nam TB (IX–XII).' },
+      { t: 'Do gió hướng tây dồn nước: Bắc Bộ VIII–XII; Nam Bộ IX–XII', why: 'Gió hướng tây dồn nước là nguyên nhân chênh mực nước biển ôn đới (tr.14).' },
+      { t: 'Do dải hội tụ nhiệt đới lùi dần: Nam Trung Bộ VIII–X; ĐB Bắc Bộ IX–XII', why: 'Ngược hoàn toàn Bắc Bộ và Nam Trung Bộ.' }
+    ],
+    key: 'Nguyên nhân: dải hội tụ nhiệt đới lùi dần → lũ muộn nhất ở Nam Trung Bộ (IX–XII) và Bình Trị Thiên (VIII–XII).'
+  },
+  {
+    id: 38, prio: 'p1', page: 'tr.16 vs Bảng 2.3 (Mục 5)',
+    q: 'Mâu thuẫn trong giáo trình về mùa lũ ở khu vực Bắc Bộ / sông Hồng là gì?',
+    options: [
+      { t: 'Tr.16 ghi ĐB Bắc Bộ lũ VIII–X, nhưng Bảng 2.3 ghi sông Hồng lũ VI–X', ok: true },
+      { t: 'Tr.16 ghi sông Hồng lũ IX–XII, Bảng 2.3 ghi VI–X', why: 'IX–XII là Nam Trung Bộ, không phải Bắc Bộ.' },
+      { t: 'Tr.16 ghi lũ 6–9 tháng, Bảng 2.3 ghi lũ 2 tháng', why: '6–9 tháng là mùa cạn.' },
+      { t: 'Sách không ghi mùa lũ của sông Hồng ở Bảng 2.3', why: 'Bảng 2.3 ghi rõ sông Hồng lũ VI–X (74,4%).' }
+    ],
+    key: 'Chú ý đề hỏi theo tr.16 (ĐB Bắc Bộ VIII–X) hay theo Bảng 2.3 (sông Hồng VI–X).'
+  },
+
+  // --- ƯU TIÊN 2: NHIỆM VỤ, TỶ LỆ, VĂN BẢN, GEOID, VỊNH–VŨNG–ĐẦM PHÁ–EO (14 CÂU) ---
+  {
+    id: 39, prio: 'p2', page: 'tr.1 (mục 1.1)',
+    q: '4 nhóm công việc của kỹ sư trắc địa biển theo mục 1.1 là:',
+    options: [
+      { t: 'Khảo sát tiền khả thi/hậu cần/lập kế hoạch; thực hiện khảo sát; quản lý dữ liệu; bảo trì thiết bị', ok: true },
+      { t: 'Đo sâu; đo triều; vẽ bản đồ; phân định ranh giới', why: 'Đây là các mảng nội dung chuyên môn, không phải 4 nhóm việc của kỹ sư.' },
+      { t: 'Vận tải biển; quốc phòng; du lịch biển; thể thao giải trí', why: 'Đây thuộc 10 lĩnh vực thẩm quyền (mục 1.3).' },
+      { t: 'Thu thập dữ liệu; xử lý dữ liệu; in bản đồ; bán thiết bị', why: 'Thu thập & xử lý là cấu trúc mục tiêu 1.4, không phải 4 nhóm việc mục 1.1.' }
+    ],
+    key: '4 nhóm việc kỹ sư: Chuẩn bị – Đo – Lưu – Bảo trì.'
+  },
+  {
+    id: 40, prio: 'p2', page: 'tr.1–2 (mục 1.1)',
+    q: 'Trong 5 nhiệm vụ theo quy định trước đây, nhiệm vụ LƯỚI KHỐNG CHẾ gồm các đối tượng nào?',
+    options: [
+      { t: 'Ven bờ, hải đảo, bãi ngầm, dàn khoan, phao tiêu; lưới ngầm dưới đáy phục vụ định vị thủy âm, dẫn đường, vị trí hàng hải, phân định ranh giới', ok: true },
+      { t: 'Chỉ xây dựng trên đất liền để đo vẽ bản đồ địa chính', why: 'Sai, lưới khống chế trắc địa biển gồm cả bãi ngầm, dàn khoan, phao tiêu và lưới ngầm dưới đáy.' },
+      { t: 'Chỉ phục vụ nghiên cứu trọng lực và khí tượng thủy văn', why: 'Trọng lực, khí tượng thủy văn thuộc nhiệm vụ Nghiên cứu khoa học.' },
+      { t: 'Chỉ phục vụ thiết kế cảng và cầu vượt biển', why: 'Cảng, cầu vượt biển thuộc nhiệm vụ Tài liệu thiết kế, thi công.' }
+    ],
+    key: 'Lưới khống chế có cả TRÊN (ven bờ, đảo, bãi ngầm, dàn khoan, phao tiêu) lẫn DƯỚI ĐÁY (định vị thủy âm, dẫn đường, ranh giới).'
+  },
+  {
+    id: 41, prio: 'p2', page: 'tr.1 (mục 1.1)',
+    q: 'Bản đồ địa hình đáy biển Giai đoạn 1 có tỷ lệ và mục đích nào?',
+    options: [
+      { t: '1/100.000 – 1/200.000; phủ toàn bộ lãnh hải, khảo sát địa chất, tìm và đánh giá khoáng sản', ok: true },
+      { t: '1/50.000; xác định ranh giới, hình dạng, kích thước mỏ', why: 'Đây là Giai đoạn 2.' },
+      { t: '1/25.000; tính trữ lượng và lập kế hoạch khai thác', why: 'Đây là Giai đoạn 3.' },
+      { t: '1/500 – 1/5.000; đo trực tiếp địa hình', why: 'Đây là tỷ lệ trong TT 68/2015/TT-BTNMT (mục 1.5).' }
+    ],
+    key: 'GĐ1 tỷ lệ nhỏ nhất (1/100k–200k) để phủ toàn lãnh hải và TÌM mỏ. (Mục 5: sách viết "hai GĐ" nhưng liệt kê 3!).'
+  },
+  {
+    id: 42, prio: 'p2', page: 'tr.1 (mục 1.1)',
+    q: 'Tỷ lệ bản đồ đáy biển Giai đoạn 2 và Giai đoạn 3 lần lượt là:',
+    options: [
+      { t: 'GĐ2: 1/50.000 (ranh giới, hình dạng, kích thước mỏ) • GĐ3: 1/25.000 (trữ lượng, kế hoạch khai thác)', ok: true },
+      { t: 'GĐ2: 1/25.000 • GĐ3: 1/50.000', why: 'Ngược quy luật: càng về sau tỷ lệ càng LỚN (mẫu số càng nhỏ).' },
+      { t: 'GĐ2: 1/100.000 • GĐ3: 1/50.000', why: '1/100.000–200.000 là GĐ1.' },
+      { t: 'GĐ2: 1/5.000 • GĐ3: 1/2.000', why: '1/5000, 1/2000 thuộc TT 68/2015 và 75/VBHN.' }
+    ],
+    key: 'Zoom dần vào mỏ: GĐ1 (100k–200k tìm) → GĐ2 (50k đo hình dáng) → GĐ3 (25k tính trữ lượng, khai thác).'
+  },
+  {
+    id: 43, prio: 'p2', page: 'tr.1–2 (mục 1.1)',
+    q: 'Nội dung nào thuộc 5 NHIỆM VỤ HIỆN NAY của trắc địa biển?',
+    options: [
+      { t: 'Giao thông hàng hải an toàn, hiệu quả; quản lý vùng ven biển; thăm dò, khai thác tài nguyên; bảo vệ MT biển & toàn cầu; hàng hải & quốc phòng', ok: true },
+      { t: 'Hoàn thiện thiết bị, phương pháp đo và xử lý số liệu', why: 'Đây là nhiệm vụ số 5 trong nhóm "quy định TRƯỚC ĐÂY".' },
+      { t: 'Nghiên cứu trọng lực và mặt đẳng thế trọng trường', why: 'Đây là nhiệm vụ số 4 trong nhóm "quy định TRƯỚC ĐÂY".' },
+      { t: 'Lập lưới khống chế bãi ngầm và phao tiêu', why: 'Đây là nhiệm vụ số 1 trong nhóm "quy định TRƯỚC ĐÂY".' }
+    ],
+    key: '5 nhiệm vụ hiện nay: Hàng hải – Ven biển – Tài nguyên – Môi trường – Quốc phòng.'
+  },
+  {
+    id: 44, prio: 'p2', page: 'tr.4 (mục 1.5)',
+    q: 'Văn bản nào quy định về KHẢO SÁT LUỒNG ĐƯỜNG THỦY NỘI ĐỊA?',
+    options: [
+      { t: 'TT 36/2021/TT-BGTVT (22/12/2021)', ok: true },
+      { t: 'TT 49/2017/TT-BGTVT (01/6/2017)', why: 'TT 49 là Định mức kinh tế – kỹ thuật khảo sát đường thủy nội địa.' },
+      { t: 'TT 68/2015/TT-BTNMT (22/12/2015)', why: 'TT 68 là Đo trực tiếp địa hình 1:500 đến 1:5000.' },
+      { t: '75/VBHN-BNNMT (29/8/2025)', why: '75/VBHN là Đo vẽ địa hình đáy biển 1/5000.' }
+    ],
+    key: 'Key văn bản: 36 luồng • 49 định mức • 68 địa hình • 75 đáy biển.'
+  },
+  {
+    id: 45, prio: 'p2', page: 'tr.4 (mục 1.5)',
+    q: 'TT 49/2017/TT-BGTVT (01/6/2017) quy định về nội dung gì?',
+    options: [
+      { t: 'Định mức kinh tế – kỹ thuật khảo sát đường thủy nội địa', ok: true },
+      { t: 'Khảo sát luồng đường thủy nội địa', why: 'Đó là TT 36/2021/TT-BGTVT.' },
+      { t: 'Hướng dẫn Luật tài nguyên, môi trường biển và hải đảo', why: 'Đó là NĐ 40/2016/NĐ-CP.' },
+      { t: 'Mực nước triều đặc trưng, đường triều cao và mép nước thấp', why: 'Đó là QĐ 836/QĐ-BTNMT (sửa QĐ 2495).' }
+    ],
+    key: '49 = Định mức KT–KT khảo sát đường thủy nội địa.'
+  },
+  {
+    id: 46, prio: 'p2', page: 'tr.4 (mục 1.5)',
+    q: 'TT 68/2015/TT-BTNMT (22/12/2015) áp dụng cho các tỷ lệ đo trực tiếp địa hình nào?',
+    options: [
+      { t: '1:500, 1:1000, 1:2000, 1:5000', ok: true },
+      { t: '1:25.000, 1:50.000, 1:100.000', why: 'Đây là các tỷ lệ của 3 giai đoạn bản đồ đáy biển (mục 1.1).' },
+      { t: 'Chỉ riêng tỷ lệ 1:5000 đáy biển', why: 'Đo vẽ địa hình đáy biển 1/5000 là 75/VBHN-BNNMT.' },
+      { t: '1:10.000 và 1:25.000', why: 'Sai dãy tỷ lệ của TT 68.' }
+    ],
+    key: '68 = Đo trực tiếp địa hình 4 tỷ lệ lớn: 500 – 1000 – 2000 – 5000.'
+  },
+  {
+    id: 47, prio: 'p2', page: 'tr.4 & Mục 5',
+    q: 'Phát biểu nào ĐÚNG về 75/VBHN-BNNMT, NĐ 40/2016 và QĐ 836/QĐ-BTNMT?',
+    options: [
+      { t: '75/VBHN (29/8/2025): đáy biển 1/5000 (sách gọi nhầm là TT); NĐ 40/2016: Luật TN, MT biển & hải đảo; QĐ 836 (04/5/2021) sửa QĐ 2495: mực nước triều đặc trưng', ok: true },
+      { t: '75/VBHN là Nghị định; QĐ 836 quy định định mức đường thủy nội địa', why: 'VBHN là Văn bản hợp nhất; định mức đường thủy là TT 49/2017.' },
+      { t: 'NĐ 40/2016 sửa QĐ 2495 về đường triều cao và mép nước thấp', why: 'Văn bản sửa QĐ 2495 (28/10/2016) là QĐ 836/QĐ-BTNMT (04/5/2021).' },
+      { t: 'QĐ 836 quy định khảo sát luồng đường thủy nội địa', why: 'Khảo sát luồng là TT 36/2021.' }
+    ],
+    key: '75 đáy biển 1/5000 (VBHN) • NĐ 40 Luật TN-MT biển • QĐ 836 sửa QĐ 2495 (triều cao, mép nước thấp).'
+  },
+  {
+    id: 48, prio: 'p2', page: 'tr.13–14 (mục 2.1.3)',
+    q: 'Độ lệch giữa mặt geoid và elipxoit xoay không vượt quá bao nhiêu, và nguyên nhân hình dạng geoid phức tạp là gì?',
+    options: [
+      { t: 'Không quá ±100 m — do tỷ trọng lớp trên vỏ Trái Đất phân bố không đều', ok: true },
+      { t: 'Không quá ±1,8 m — do gió hướng tây dồn nước', why: '1,8 m là độ chênh biển Baltic cao hơn biển Nhật Bản.' },
+      { t: 'Không quá ±200 m — do thủy triều và áp suất khí quyển', why: '200 m là độ sâu thềm lục địa.' },
+      { t: 'Không quá ±100 m — do tan băng và bốc hơi', why: 'Tan băng, bốc hơi là nguyên nhân dao động mực nước, không phải nguyên nhân hình dạng geoid.' }
+    ],
+    key: 'Chỉ có trọng lực → mặt mực trùng Geoid; thay bằng Elipxoit xoay, lệch ≤ ±100 m; Geoid gồ ghề vì tỷ trọng vỏ Trái Đất không đều.'
+  },
+  {
+    id: 49, prio: 'p2', page: 'tr.13–14 (mục 2.1.3)',
+    q: 'Chênh lệch mực nước biển vùng ôn đới – nhiệt đới và giữa biển Baltic với biển Nhật Bản theo sách là:',
+    options: [
+      { t: 'Ôn đới: bờ tây lục địa cao hơn bờ đông (gió hướng tây dồn nước); nhiệt đới ngược lại; Baltic cao hơn Nhật Bản 1,8 m', ok: true },
+      { t: 'Ôn đới: bờ đông cao hơn bờ tây; Nhật Bản cao hơn Baltic 1,8 m', why: 'Ngược hoàn toàn cả ôn đới lẫn cặp Baltic – Nhật Bản.' },
+      { t: 'Ôn đới và nhiệt đới đều có bờ tây cao hơn bờ đông 1,8 m', why: 'Nhiệt đới ngược lại với ôn đới.' },
+      { t: 'Baltic cao hơn Nhật Bản 100 m', why: '±100 m là độ lệch tối đa giữa geoid và elipxoit.' }
+    ],
+    key: 'Ôn đới: bờ TÂY > bờ ĐÔNG (gió tây dồn nước); Nhiệt đới ngược lại; Baltic > Nhật Bản 1,8 m; chuẩn quốc gia = điểm 0.'
+  },
+  {
+    id: 50, prio: 'p2', page: 'tr.13–14 (mục 2.1.3)',
+    q: 'Yếu tố nào KHÔNG nằm trong các nguyên nhân gây dao động mực nước biển được sách liệt kê ở mục 2.1.3?',
+    options: [
+      { t: 'Tỷ trọng lớp trên vỏ Trái Đất phân bố không đều', ok: true },
+      { t: 'Lực ly tâm, thủy triều, gió, dòng chảy', why: 'Có trong danh sách nguyên nhân dao động mực nước.' },
+      { t: 'Mật độ nước, dòng ven bờ, tan băng', why: 'Có trong danh sách nguyên nhân dao động mực nước.' },
+      { t: 'Áp suất khí quyển và bốc hơi', why: 'Có trong danh sách nguyên nhân dao động mực nước.' }
+    ],
+    key: 'Tỷ trọng vỏ Trái Đất làm phức tạp hình GEOID; còn dao động mực nước gồm 9 yếu tố: ly tâm, triều, gió, dòng chảy, mật độ nước, dòng ven bờ, tan băng, áp suất khí quyển, bốc hơi.'
+  },
+  {
+    id: 51, prio: 'p2', page: 'tr.7–13 (mục 2.1.2)',
+    q: 'Điểm khác nhau cốt lõi giữa ĐẦM PHÁ và VŨNG theo giáo trình là:',
+    options: [
+      { t: 'Đầm phá: nông, dọc bờ, doi cát ngăn, cửa hẹp (hoặc trong rạn san hô vòng); Vũng: vịnh nhỏ được mũi đất, bán đảo che', ok: true },
+      { t: 'Đầm phá ăn sâu vào lục địa, thông rộng; Vũng hẹp, chia cắt lục địa', why: 'Thông rộng là Vịnh; hẹp chia lục địa là Eo.' },
+      { t: 'Đầm phá sâu trên 200 m; Vũng nằm ở vùng đáy đại dương', why: 'Đầm phá nông, nằm dọc bờ.' },
+      { t: 'Đầm phá và Vũng là hai tên gọi giống nhau', why: 'Sách định nghĩa tách biệt hoàn toàn.' }
+    ],
+    key: 'Vũng = vịnh nhỏ + mũi đất/bán đảo che. Đầm phá = nông + dọc bờ + doi cát + cửa hẹp (hoặc san hô vòng).'
+  },
+  {
+    id: 52, prio: 'p2', page: 'tr.7–13 (mục 2.1.2)',
+    q: 'Phân biệt VỊNH và EO theo mục 2.1.2:',
+    options: [
+      { t: 'Vịnh: ăn sâu vào lục địa, ranh giới đường thẳng, thông khá rộng; Eo: hẹp, chia lục địa, thông vùng nước bên cạnh', ok: true },
+      { t: 'Vịnh: hẹp, doi cát ngăn; Eo: ăn sâu vào lục địa, thông khá rộng', why: 'Doi cát ngăn là Đầm phá; ăn sâu thông rộng là Vịnh.' },
+      { t: 'Vịnh: vịnh nhỏ có mũi đất che; Eo: vùng nước trong rạn san hô vòng', why: 'Vịnh nhỏ có mũi đất che là Vũng; trong san hô vòng là Đầm phá.' },
+      { t: 'Vịnh và Eo đều không thông với đại dương', why: 'Cả hai đều thông nước (Vịnh thông rộng, Eo nối 2 vùng nước).' }
+    ],
+    key: 'Vịnh = ăn sâu + ranh giới thẳng + thông rộng. Eo = hẹp + chia lục địa + thông vùng nước bên cạnh.'
+  },
+
+  // --- ƯU TIÊN 3: LIÊN NGÀNH, MỤC TIÊU, HỆ THỐNG SÔNG & BẢNG 2.3 (8 CÂU) ---
+  {
+    id: 53, prio: 'p3', page: 'tr.2 (Hình 1.1)',
+    q: 'Hình 1.1 (Quan hệ liên ngành) gồm 5 ngành nào?',
+    options: [
+      { t: 'Địa chất, Vật lý học hải dương, Âm thanh học hải dương, Bản đồ học, Địa chất hải dương', ok: true },
+      { t: 'Kinh tế biển, Du lịch biển, Quốc phòng, Luật biển, Môi trường', why: 'Đây là các lĩnh vực thẩm quyền (mục 1.3), không phải Hình 1.1.' },
+      { t: 'Thủy văn, Khí tượng, Sinh học biển, Hóa học, Nông nghiệp', why: 'Sai danh sách 5 ngành trong Hình 1.1.' },
+      { t: 'Địa chính, Trắc địa công trình, Viễn thám, GIS, Ảnh hàng không', why: 'Không có trong Hình 1.1 của giáo trình.' }
+    ],
+    key: 'Hình 1.1 (5 ngành): Địa chất • Vật lý học HD • Âm thanh học HD • Bản đồ học • Địa chất HD.'
+  },
+  {
+    id: 54, prio: 'p3', page: 'tr.2 (mục 1.2)',
+    q: 'Theo mục 1.2, HẢI DƯƠNG HỌC và ĐỊA CHẤT, ĐỊA LÝ BIỂN liên quan gì tới trắc địa biển?',
+    options: [
+      { t: 'Hải dương học: tính chất lý hóa → vận tốc truyền âm; Địa chất, địa lý biển: vị trí giếng khoan, nổ địa chấn', ok: true },
+      { t: 'Hải dương học: vị trí giếng khoan; Địa chất biển: vận tốc truyền âm', why: 'Đảo ngược vai trò của hai ngành.' },
+      { t: 'Hải dương học chỉ cung cấp sách hướng dẫn an toàn tàu', why: 'Bản đồ hàng hải, sách hướng dẫn, an toàn tàu là của Địa lý thủy văn.' },
+      { t: 'Hai ngành này không liên quan đến vận tốc truyền âm', why: 'Tính chất lý hóa nước (hải dương học) quyết định trực tiếp vận tốc truyền âm.' }
+    ],
+    key: 'Địa lý thủy văn → hải đồ/an toàn tàu | Địa chất biển → giếng khoan, nổ địa chấn | Hải dương học → lý hóa nước → vận tốc âm.'
+  },
+  {
+    id: 55, prio: 'p3', page: 'tr.3–4 (mục 1.4)',
+    q: 'Trong mục tiêu 1.4 của Trắc địa biển, nội dung nào thuộc mục (a) và nội dung nào thuộc mục (b)?',
+    options: [
+      { t: '(a) Thu thập có hệ thống (độ sâu, chất đáy, triều, dòng chảy, lý tính nước); (b) Xử lý thành CSDL, tài liệu hướng dẫn', ok: true },
+      { t: '(a) Xử lý thành CSDL cho hải quân; (b) Thu thập độ sâu và chất đáy', why: 'Đảo ngược (a) và (b).' },
+      { t: '(a) Bảo trì thiết bị; (b) Lập kế hoạch hậu cần', why: 'Đây là 4 nhóm công việc của kỹ sư ở mục 1.1.' },
+      { t: '(a) Đo trực tiếp 1:500; (b) Khảo sát luồng đường thủy', why: 'Đây là nội dung văn bản TT 68 và TT 36 ở mục 1.5.' }
+    ],
+    key: 'Mục 1.4: (a) là LẤY dữ liệu — (b) là LÀM dữ liệu (xử lý thành CSDL, tài liệu hướng dẫn).'
+  },
+  {
+    id: 56, prio: 'p3', page: 'tr.17–19 (mục 2.2.2 & Mục 5)',
+    q: 'Theo mục 2.2.2, hệ thống sông VN chia thành mấy khu vực, mấy lưu vực, mấy hệ thống lớn (và điểm không khớp ở mục 5)?',
+    options: [
+      { t: '3 khu vực, 9 lưu vực, 7 hệ thống lớn (danh sách 7 hệ thống lớn không có sông Cả nhưng Bảng 2.3 lại có)', ok: true },
+      { t: '3 khu vực, 7 lưu vực, 9 hệ thống lớn', why: 'Đảo ngược số lưu vực (9) và hệ thống lớn (7).' },
+      { t: '5 khu vực, 9 lưu vực, 7 hệ thống lớn (có đủ sông Cả)', why: 'Chỉ có 3 khu vực (Bắc; Đông Trường Sơn từ Vinh đến Sa Huỳnh; Nam), và 7 hệ thống lớn thiếu sông Cả.' },
+      { t: '4 khu vực, 9 lưu vực, 10 hệ thống lớn', why: 'Sai số sách: 3 khu vực – 9 lưu vực – 7 hệ thống lớn.' }
+    ],
+    key: '3 khu vực (Bắc – Đông Trường Sơn – Nam) • 9 lưu vực • 7 hệ thống lớn (thiếu sông Cả so với Bảng 2.3).'
+  },
+  {
+    id: 57, prio: 'p3', page: 'tr.17–19 (Bảng 2.3)',
+    q: 'Theo Bảng 2.3, các phụ lưu (hữu / tả / chính) và tỷ lệ tập trung lũ của hệ thống SÔNG HỒNG là:',
+    options: [
+      { t: 'Đà (hữu, 41–61%), Lô (tả, 20–34%), Thao (chính, 15–23%); lũ VI–X (74,4%); lưu lượng 3.880 (Sơn Tây) / 7.020 / 1.660', ok: true },
+      { t: 'Đà (tả, 20–34%), Lô (hữu, 41–61%), Thao (chính, 15–23%)', why: 'Ngược bờ hữu/tả và % lũ giữa sông Đà và sông Lô.' },
+      { t: 'Cầu, Thương, Lục Nam; lũ VIII–X', why: 'Cầu, Thương, Lục Nam là phụ lưu của sông Thái Bình.' },
+      { t: 'Tiền, Hậu; lũ VI–XI; lưu lượng 13.565 / 23.870 / 3.266', why: 'Đây là số liệu của sông Cửu Long.' }
+    ],
+    key: 'Sông Hồng: Đà (hữu, lũ mạnh nhất 41–61%) • Lô (tả, 20–34%) • Thao (chính, 15–23%); TB 3.880 / lũ 7.020 / cạn 1.660.'
+  },
+  {
+    id: 58, prio: 'p3', page: 'tr.17–19 (Bảng 2.3)',
+    q: 'Theo mục 2.2.2, diện tích lưu vực và chiều dài của sông Hồng, sông Cửu Long, sông Mã và Đồng Nai nào sau đây ĐÚNG?',
+    options: [
+      { t: 'Hồng: 145.965 km² (trong nước 70.722), dài 1.149 km (trong nước 510); Cửu Long: 810.000 km²; Mã 500 km; Đồng Nai 500 km', ok: true },
+      { t: 'Hồng: 810.000 km², dài 500 km; Cửu Long: 145.965 km²', why: 'Tráo diện tích lưu vực của Hồng và Cửu Long.' },
+      { t: 'Cầu 160 km, Thương 300 km, Lục Nam 180 km', why: 'Ngược Cầu (300 km) và Thương (160 km).' },
+      { t: 'Hồng dài 510 km toàn tuyến, lưu vực 70.722 km² toàn tuyến', why: '510 km và 70.722 km² chỉ là phần TRONG NƯỚC của sông Hồng.' }
+    ],
+    key: 'Hồng: 145.965 km² (70.722 VN), 1.149 km (510 VN) | Cửu Long: 810.000 km² | Mã = Đồng Nai = 500 km | Cầu 300, Thương 160, Lục Nam 180.'
+  },
+  {
+    id: 59, prio: 'p3', page: 'tr.17–19 (Bảng 2.3)',
+    q: 'Theo Bảng 2.3, tháng lũ và phụ lưu của SÔNG CẢ và SÔNG MÃ – CHU là:',
+    options: [
+      { t: 'Mã–Chu: lũ VI–X (74%), phụ lưu Mã, Chu; Sông Cả: lũ VI–X (74,7%), phụ lưu Con, Nậm Pô', ok: true },
+      { t: 'Mã–Chu: lũ IX–XI; Sông Cả: phụ lưu Đa Dung, La Ngà', why: 'IX–XI là Đông Trường Sơn; Đa Dung, La Ngà là phụ lưu sông Đồng Nai.' },
+      { t: 'Sông Cả: lũ V–XI, phụ lưu Cầu, Thương, Lục Nam', why: 'V–XI là Đồng Nai; Cầu, Thương, Lục Nam là phụ lưu sông Thái Bình.' },
+      { t: 'Mã–Chu: lũ VI–XI, phụ lưu Tiền, Hậu', why: 'VI–XI và Tiền, Hậu là sông Cửu Long.' }
+    ],
+    key: 'Cả 3 sông Bắc/Bắc Trung Bộ trong Bảng 2.3 đều lũ VI–X: Hồng (74,4%) • Mã–Chu (74%) • Cả (74,7%, phụ lưu Con & Nậm Pô).'
+  },
+  {
+    id: 60, prio: 'p3', page: 'tr.17–19 (Bảng 2.3)',
+    q: 'Theo Bảng 2.3, thông số của ĐÔNG TRƯỜNG SƠN, ĐỒNG NAI và CỬU LONG nào sau đây ĐÚNG?',
+    options: [
+      { t: 'Đông Trường Sơn: lũ IX–XI (18.250 / cạn 21,2); Đồng Nai: lũ V–XI (Đa Dung, La Ngà); Cửu Long: lũ VI–XI (Tiền, Hậu; 13.565 / 23.870 / 3.266)', ok: true },
+      { t: 'Đông Trường Sơn: lũ VI–X; Đồng Nai: lũ IX–XI; Cửu Long: lũ V–XI', why: 'Tráo tháng lũ giữa 3 hệ thống.' },
+      { t: 'Cửu Long có lưu lượng TB 3.880, lũ 7.020, cạn 1.660', why: 'Đây là lưu lượng của sông Hồng (tại Sơn Tây).' },
+      { t: 'Đơn vị lưu lượng trong Bảng 2.3 sách ghi đúng chuẩn là m³/s', why: 'Sách ghi nhầm là m³, đúng đơn vị phải là m³/s.' }
+    ],
+    key: 'ĐTS: IX–XI | Đồng Nai: V–XI (Đa Dung, La Ngà) | Cửu Long: VI–XI (Tiền, Hậu; 13.565 / 23.870 / 3.266; sách ghi m³, đúng là m³/s).'
+  }
+];
+
+let wrongIds = new Set(JSON.parse(localStorage.getItem('tdb_wrong_ids') || '[]'));
+let currentList = [];
+let qIdx = 0;
+let scoreOk = 0;
+let scoreWrong = 0;
+let currentShuffledOpts = [];
+
+function syncWrongBadges() {
+  localStorage.setItem('tdb_wrong_ids', JSON.stringify([...wrongIds]));
+  document.getElementById('wrongBadge').textContent = wrongIds.size;
+  document.getElementById('wrongCountBtn').textContent = wrongIds.size;
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function setModeBtnActive(mode) {
+  const map = { sprint10: 'modeSprintBtn', all: 'modeAllBtn', p1: 'modeP1Btn', p2: 'modeP2Btn', p3: 'modeP3Btn', wrong: 'modeWrongBtn' };
+  Object.entries(map).forEach(([k, id]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('primary', k === mode && k !== 'wrong');
+    el.classList.toggle('active-toggle', k === mode && k === 'wrong');
+  });
+}
+
+let streak = 0;
+let answeredCurrent = false;
+
+function startQuiz(mode) {
+  setModeBtnActive(mode);
+  if (mode === 'wrong') {
+    currentList = shuffle(questionBank.filter(q => wrongIds.has(q.id)));
+    if (currentList.length === 0) {
+      document.getElementById('qProgress').textContent = 'Không có câu sai!';
+      document.getElementById('qScore').textContent = '';
+      document.getElementById('qProgFill').style.width = '100%';
+      document.getElementById('qText').textContent = 'Hiện chưa có câu sai nào trong danh sách ôn lại. Hãy bấm "⚡ Sprint 10 câu" hoặc "Tất cả (60)".';
+      document.getElementById('qOptions').innerHTML = '';
+      document.getElementById('qFeedback').classList.remove('show');
+      document.getElementById('qHint').classList.remove('show');
+      document.getElementById('nextBtn').style.display = 'none';
+      return;
+    }
+  } else if (mode === 'sprint10') {
+    currentList = shuffle(questionBank.filter(q => q.prio === 'p1')).slice(0, 10);
+  } else if (mode === 'p1' || mode === 'p2' || mode === 'p3') {
+    currentList = shuffle(questionBank.filter(q => q.prio === mode));
+  } else {
+    currentList = shuffle(questionBank);
+  }
+  qIdx = 0; scoreOk = 0; scoreWrong = 0; streak = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answeredCurrent = false;
+  const q = currentList[qIdx];
+  const pct = Math.round((qIdx / currentList.length) * 100);
+  document.getElementById('qProgFill').style.width = pct + '%';
+  document.getElementById('qProgress').textContent = `Câu ${qIdx + 1} / ${currentList.length} • ${q.page}`;
+  document.getElementById('qScore').textContent = `Đúng: ${scoreOk} • Sai: ${scoreWrong}`;
+  document.getElementById('qStreak').textContent = `Chuỗi đúng: ${streak}`;
+  document.getElementById('qText').textContent = q.q;
+  currentShuffledOpts = shuffle(q.options);
+  const letters = ['1 (A)', '2 (B)', '3 (C)', '4 (D)'];
+  document.getElementById('qOptions').innerHTML = currentShuffledOpts.map((o, idx) => `
+    <button class="opt-btn" onclick="answerQuestion(${idx}, this)">
+      <span class="opt-letter">${letters[idx]}</span>
+      <span>${o.t}</span>
+    </button>
+  `).join('');
+  const fb = document.getElementById('qFeedback');
+  fb.classList.remove('show');
+  fb.innerHTML = '';
+  const hb = document.getElementById('qHint');
+  hb.classList.remove('show');
+  hb.innerHTML = '';
+  document.getElementById('hintBtn').style.display = 'inline-block';
+  document.getElementById('nextBtn').style.display = 'none';
+}
+
+function showHint() {
+  if (answeredCurrent || !currentList[qIdx]) return;
+  const q = currentList[qIdx];
+  const hb = document.getElementById('qHint');
+  const shortHint = q.key.length > 75 ? q.key.slice(0, 75) + '...' : q.key;
+  hb.innerHTML = `<b>Gợi ý nhanh (${q.page}):</b> ${shortHint}`;
+  hb.classList.add('show');
+}
+
+function answerQuestion(optIdx, btnEl) {
+  if (answeredCurrent) return;
+  answeredCurrent = true;
+  const q = currentList[qIdx];
+  const chosen = currentShuffledOpts[optIdx];
+  const allBtns = document.querySelectorAll('#qOptions .opt-btn');
+  allBtns.forEach((b, idx) => {
+    b.disabled = true;
+    if (currentShuffledOpts[idx].ok) b.classList.add('correct');
+  });
+
+  const fb = document.getElementById('qFeedback');
+  if (chosen.ok) {
+    scoreOk++;
+    streak++;
+    wrongIds.delete(q.id);
+    fb.innerHTML = `
+      <div style="color:var(--ok);font-weight:700;margin-bottom:6px;">✓ Chính xác! (${q.page})</div>
+      <div><b>Key nhớ:</b> ${q.key}</div>
+    `;
+  } else {
+    scoreWrong++;
+    streak = 0;
+    btnEl.classList.add('wrong');
+    wrongIds.add(q.id);
+    const correctOpt = currentShuffledOpts.find(x => x.ok);
+    fb.innerHTML = `
+      <div style="color:var(--danger);font-weight:700;margin-bottom:6px;">✗ Sai — đã thêm vào danh sách câu sai để cuối buổi ôn lại!</div>
+      <div style="margin-bottom:6px;"><b>Đáp án bạn chọn thực ra là:</b> ${chosen.why || 'Nhiễu dễ nhầm.'}</div>
+      <div style="margin-bottom:6px;"><b>Đáp án đúng:</b> <span style="color:var(--ok);">${correctOpt.t}</span> <span class="mini-pill">${q.page}</span></div>
+      <div><b>Key nhớ:</b> ${q.key}</div>
+    `;
+  }
+  syncWrongBadges();
+  document.getElementById('qScore').textContent = `Đúng: ${scoreOk} • Sai: ${scoreWrong}`;
+  document.getElementById('qStreak').textContent = `Chuỗi đúng: ${streak}`;
+  document.getElementById('qProgFill').style.width = Math.round(((qIdx + 1) / currentList.length) * 100) + '%';
+  fb.classList.add('show');
+  document.getElementById('hintBtn').style.display = 'none';
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.textContent = qIdx + 1 < currentList.length ? 'Câu tiếp theo (Enter) →' : 'Xem kết quả lượt này';
+  nextBtn.style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  qIdx++;
+  if (qIdx < currentList.length) {
+    renderQuestion();
+  } else {
+    document.getElementById('qText').textContent = `Hoàn thành lượt ôn! Đúng ${scoreOk}/${currentList.length} câu.`;
+    document.getElementById('qOptions').innerHTML = '';
+    const fb = document.getElementById('qFeedback');
+    fb.innerHTML = wrongIds.size > 0
+      ? `Còn <b>${wrongIds.size} câu sai</b> đang chờ. Bấm <b>"Ôn câu sai"</b> ở trên để chốt sạch trước khi nghỉ.`
+      : `<span style="color:var(--ok);font-weight:700;">Sạch bẫy! Không còn câu sai nào tồn đọng.</span>`;
+    fb.classList.add('show');
+    document.getElementById('nextBtn').style.display = 'none';
+    document.getElementById('hintBtn').style.display = 'none';
+  }
+}
+
+function resetWrongPool() {
+  wrongIds.clear();
+  syncWrongBadges();
+}
+
+// ===== COMFORT MODE (FONT & SEPIA) =====
+let fontSizePx = 16;
+function changeFont(delta) {
+  fontSizePx = Math.max(13, Math.min(22, fontSizePx + delta));
+  document.documentElement.style.fontSize = fontSizePx + 'px';
+}
+function toggleTheme() {
+  const isSepia = document.body.classList.toggle('sepia');
+  document.getElementById('themeBtn').textContent = isSepia ? 'Nền tối đại dương' : 'Giấy dịu mắt';
+}
+
+// ===== TAB 0: SCENES & FLOOD SLIDER =====
+function showScene(idx) {
+  for (let i = 0; i < 5; i++) {
+    const el = document.getElementById('scene' + i);
+    if (el) el.style.display = i === idx ? 'block' : 'none';
+  }
+  document.querySelectorAll('#sceneBtns button').forEach((b, i) => b.classList.toggle('active-toggle', i === idx));
+}
+
+const floodRegions = [
+  { name: 'ĐB Bắc Bộ (tr.16: VIII–X | B2.3 Hồng: VI–X)', start: 8, end: 10 },
+  { name: 'Nghệ Tĩnh (VII–XI)', start: 7, end: 11 },
+  { name: 'Bình Trị Thiên (VIII–XII)', start: 8, end: 12 },
+  { name: 'Nam Trung Bộ (IX–XII)', start: 9, end: 12 },
+  { name: 'Bình Thuận → Nam Bộ (VII–XI)', start: 7, end: 11 }
+];
+const romanMonths = { 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X', 11: 'XI', 12: 'XII' };
+
+function updateFloodSlider(m) {
+  const month = parseInt(m, 10);
+  document.getElementById('monthLabel').textContent = romanMonths[month] || month;
+  document.getElementById('floodSliderList').innerHTML = floodRegions.map(r => {
+    const on = month >= r.start && month <= r.end;
+    return `<div class="slider-region ${on ? 'flooding' : ''}">
+      <span>${r.name}</span>
+      <span>${on ? 'ĐANG LŨ' : '—'}</span>
+    </div>`;
+  }).join('');
+}
+
+function jumpToSprint10() {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === 't5'));
+  document.querySelectorAll('.panel-tab').forEach(s => s.classList.toggle('active', s.id === 't5'));
+  startQuiz('sprint10');
+}
+
+// ===== KEYBOARD SHORTCUTS FOR TAB 5 =====
+document.addEventListener('keydown', (e) => {
+  const t5Active = document.getElementById('t5').classList.contains('active');
+  if (!t5Active) return;
+  if (['1', '2', '3', '4'].includes(e.key) && !answeredCurrent) {
+    const idx = parseInt(e.key, 10) - 1;
+    const btns = document.querySelectorAll('#qOptions .opt-btn');
+    if (btns[idx]) answerQuestion(idx, btns[idx]);
+  } else if ((e.key === 'h' || e.key === 'H') && !answeredCurrent) {
+    showHint();
+  } else if ((e.key === 'Enter' || e.key === ' ') && answeredCurrent) {
+    const nextBtn = document.getElementById('nextBtn');
+    if (nextBtn && nextBtn.style.display !== 'none') {
+      e.preventDefault();
+      nextQuestion();
+    }
+  }
+});
+
+updateFloodSlider(8);
+syncWrongBadges();
+startQuiz('sprint10');
+</script>
+</body>
+</html>
